@@ -5,6 +5,12 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#error "Copy include/secrets.example.h to include/secrets.h and fill in your own values"
+#endif
+
 // L298N Motor Driver Control (ESP32, ENA/ENB jumpers ON)
 // Pin mapping for ESP32:
 // Motor A: IN1 (GPIO 18), IN2 (GPIO 19)
@@ -14,9 +20,9 @@ const int IN2 = 19; // GPIO 19
 const int IN3 = 21; // GPIO 21
 const int IN4 = 22; // GPIO 22
 
-// WiFi credentials
-const char* ssid = "Galaxy"; // Replace with your WiFi SSID
-const char* password = "12345678"; // Replace with your WiFi password
+// WiFi credentials, from include/secrets.h
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
 
 WebServer server(80);
 

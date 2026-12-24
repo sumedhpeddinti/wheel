@@ -1,6 +1,6 @@
 # wheel
 
-A two-motor robot car driven from a phone or browser over Wi-Fi, built with an ESP32 and an L298N motor driver. The firmware is in [`wheel/f`](wheel/f).
+A two-motor robot car driven from a phone or browser over Wi-Fi, built with an ESP32 and an L298N motor driver. The firmware is in [`wheel/f`](wheel/f). Before building, copy `wheel/f/include/secrets.example.h` to `secrets.h` in the same folder and enter your Wi-Fi name and password.
 
 ## PCB
 

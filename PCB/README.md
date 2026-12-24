@@ -51,7 +51,7 @@ If a motor turns the wrong way, swap its two wires.
 
 ## Security
 
-`wheel/f/src/main.cpp` contains a Wi-Fi name and password, and this repository is public. Change that password on the router or phone. Deleting it from the code is not enough, because it stays in the history.
+The Wi-Fi name and password go in `wheel/f/include/secrets.h`, which git ignores. Never put them in `main.cpp`.
 
 ## Printing and assembly
 
