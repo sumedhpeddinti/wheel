@@ -2531,7 +2531,7 @@
 			(uuid "f7472af9-465c-4c9d-8b44-cb19cc66ca68")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-15_P2.54x5.08mm_StaggerOdd_Lead4.58mm_Vertical.step"
+		(model "${KIPRJMOD}/3dmodels/L298N_Multiwatt15.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12507,7 +12507,7 @@
 			(uuid "bc5254c0-a778-4571-aaa8-df3a2e5f812a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/3dmodels/Fuse_1812.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15413,7 +15413,7 @@
 			(uuid "87168903-870b-4af2-a1d2-bc7890811f07")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(model "${KIPRJMOD}/3dmodels/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
 			(offset
 				(xyz 0 0 0)
 			)

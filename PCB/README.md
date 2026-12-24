@@ -3,7 +3,8 @@
 One board that replaces the ESP32 board, L298N module and wiring, plus a printable chassis. The motor pins match the firmware (GPIO 18, 19, 21, 22).
 
 ![Chassis](images/chassis.png)
-![Board](images/pcb-top.png)
+![Board](images/pcb-3d.png)
+![Layer by layer](images/layer-by-layer.gif)
 
 ## Status
 
@@ -13,19 +14,19 @@ Design v1.0. **It has not been built yet.** KiCad's electrical and layout checks
 
 | Path | What it is |
 |---|---|
-| `pcb/wheel-controller.kicad_pro` | KiCad 9 project (schematic and board) |
-| `pcb/wheel-controller-schematic.pdf` | Schematic to read without KiCad |
-| `pcb/fab/wheel-controller-gerbers.zip` | Upload this to the PCB manufacturer |
-| `pcb/fab/wheel-controller-bom.csv` | Parts list |
-| `pcb/fab/wheel-controller-positions.csv` | Part positions for machine assembly |
-| `pcb/fab/wheel-controller.step` | 3D model of the board |
+| `wheel-controller.kicad_pro` | KiCad 9 project (schematic and board) |
+| `wheel-controller-schematic.pdf` | Schematic to read without KiCad |
+| `fab/wheel-controller-gerbers.zip` | Upload this to the PCB manufacturer |
+| `fab/wheel-controller-bom.csv` | Parts list |
+| `fab/wheel-controller-positions.csv` | Part positions for machine assembly |
+| `fab/wheel-controller.step` | 3D model of the board |
 | `chassis/*.stl`, `*.step` | Printable parts, and editable versions |
 
 ## Ordering the board
 
 2 layers, 1.6 mm, 1 oz copper. Smallest track and gap 0.15 mm, smallest drill 0.3 mm.
 
-KiCad has no 3D model for some parts (such as the USB-C socket), so they are missing from the pictures and the STEP file. They are in the parts list.
+KiCad has no 3D model for a few parts (such as the USB-C socket). The simple shapes in `3dmodels/` stand in for them in the pictures and the STEP file. They show size and position only.
 
 ## Power
 
