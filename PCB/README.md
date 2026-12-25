@@ -1,6 +1,6 @@
 # Wi-Fi robot car hardware
 
-One board that replaces the ESP32 board, L298N module and wiring, plus a printable chassis. The motor pins match the firmware (GPIO 18, 19, 21, 22).
+One board that replaces the ESP32 board, L298N module and wiring, plus a printable chassis. The motor pins match the firmware (GPIO 18, 19, 21, 22, and 23 for enable).
 
 ![Chassis](images/chassis.png)
 ![Board](images/pcb-3d.png)
@@ -8,7 +8,7 @@ One board that replaces the ESP32 board, L298N module and wiring, plus a printab
 
 ## Status
 
-Design v1.0. **It has not been built yet.** KiCad's electrical and layout checks report 0 issues, the board matches the schematic, and the printed parts were checked in 3D against the board model. Order a small batch first, and check the first board's 3.3 V supply before connecting anything else.
+Design v1.1. **It has not been built yet.** KiCad's electrical and layout checks report 0 issues and the board matches the schematic. Heat, electrical noise and radio range have not been measured. Order a small batch first, and follow "First power-up" below.
 
 ## Files
 
@@ -26,6 +26,13 @@ Design v1.0. **It has not been built yet.** KiCad's electrical and layout checks
 
 2 layers, 1.6 mm, 1 oz copper. Smallest track and gap 0.15 mm, smallest drill 0.3 mm.
 
+Notes for assembly:
+
+- Do not swap the 3.3 V regulator (U3, `TLV1117LV33`) for an AMS1117. The AMS1117 is not specified for the ceramic output capacitor used here.
+- The 10 uF tantalum capacitor next to U3 is polarized. Its resistance absorbs the voltage spike when USB is plugged in, so do not replace it with a ceramic one.
+- The pad under the ESP32 has open 0.3 mm vias. Ask the assembler to check the solder paste for it.
+- Check the parts list against stock before ordering. Pin headers and terminals have no fixed part number where any standard 2.54 mm part fits.
+
 KiCad has no 3D model for a few parts (such as the USB-C socket). The simple shapes in `3dmodels/` stand in for them in the pictures and the STEP file. They show size and position only.
 
 ## Power
@@ -34,8 +41,25 @@ KiCad has no 3D model for a few parts (such as the USB-C socket). The simple sha
 - The input has a resettable fuse and reverse polarity protection.
 - **SWITCH (J2) must have a switch or a wire link**, or the battery is not connected.
 - USB-C powers only the ESP32, for programming. It does not drive the motors.
-- Keep the **ENA and ENB jumpers fitted**, as the firmware expects.
-- Fit a heatsink to the L298N if the motors draw more than about 1 A. Its metal tab is connected to GND.
+- **Always fit a heatsink to the L298N.** With 1 A in each motor it can give off up to 6.4 W. Its metal tab is connected to GND.
+- **Check your motors' stall current.** The fuse protects the battery wiring, not the motors, and the L298N allows 2 A per motor at most.
+
+## Motor safety
+
+Both L298N enable pins share one line, which a resistor holds off. The motors can run only when the 5 V supply is above about 4.4 V **and** the ESP32 turns on GPIO 23. They stay off while the ESP32 starts, resets or is being programmed.
+
+The firmware also stops the car if commands stop arriving for 0.6 seconds. **Version 1.1 boards need the current firmware**: older firmware never turns on GPIO 23, so the motors would not move.
+
+When the battery is switched off, the motors are disabled as the 5 V supply falls, not before.
+
+## First power-up
+
+1. Before power, measure between 3V3 and GND with a multimeter. It must not be a short.
+2. Leave the battery and motors off. Connect USB and check for 3.2 to 3.4 V on 3V3.
+3. Flash the firmware, then unplug USB.
+4. Connect a 9 V supply with a current limit of about 0.3 A to the battery terminals, still without motors. Check for 5 V on C12 and 3.3 V on 3V3.
+5. Lift the wheels off the ground, connect the motors, and check that they stay still at power-on and at power-off.
+6. Hold Forward on the web page and turn off the phone's Wi-Fi. The motors must stop within about a second.
 
 ## Connections
 

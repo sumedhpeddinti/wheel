@@ -3,3 +3,5 @@
 (rule "Power width" (condition "A.NetClass == 'Power' && !A.insideCourtyard('J5') && !A.insideCourtyard('U2') && !A.insideCourtyard('U5')") (constraint track_width (min 0.599mm)))
 (rule "Three width" (condition "A.NetClass == 'Three' && !A.insideCourtyard('J5') && !A.insideCourtyard('U2') && !A.insideCourtyard('U5')") (constraint track_width (min 0.499mm)))
 (rule "Gnd width" (condition "A.NetClass == 'Gnd' && !A.insideCourtyard('J5') && !A.insideCourtyard('U2') && !A.insideCourtyard('U5')") (constraint track_width (min 0.499mm)))
+(rule "Motor via size" (condition "A.NetClass == 'Motor' && A.Type == 'Via'") (constraint via_diameter (min 1.2mm)))
+(rule "Motor via drill" (condition "A.NetClass == 'Motor' && A.Type == 'Via'") (constraint hole_size (min 0.7mm)))

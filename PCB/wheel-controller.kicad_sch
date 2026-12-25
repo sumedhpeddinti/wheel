@@ -6,9 +6,9 @@
 	(paper "A2")
 	(title_block
 		(title "Wi-Fi robot car controller (ESP32 + L298N)")
-		(date "2026-12-24")
-		(rev "1.0")
-		(comment 1 "IN1=GPIO18 IN2=GPIO19 IN3=GPIO21 IN4=GPIO22 as in wheel/f/src/main.cpp")
+		(date "2026-12-25")
+		(rev "1.1")
+		(comment 1 "IN1=GPIO18 IN2=GPIO19 IN3=GPIO21 IN4=GPIO22 ENABLE=GPIO23 as in wheel/f/src/main.cpp")
 	)
 	(lib_symbols
 		(symbol "Connector:Screw_Terminal_01x02"
@@ -3144,7 +3144,10 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:AMS1117-3.3"
+		(symbol "Regulator_Linear:TLV1117-33"
+			(pin_names
+				(offset 0.254)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3156,7 +3159,7 @@
 					)
 				)
 			)
-			(property "Value" "AMS1117-3.3"
+			(property "Value" "TLV1117-33"
 				(at 0 3.175 0)
 				(effects
 					(font
@@ -3165,8 +3168,8 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-				(at 0 5.08 0)
+			(property "Footprint" ""
+				(at 0 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -3174,8 +3177,8 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
-				(at 2.54 -6.35 0)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tlv1117.pdf"
+				(at 0 0 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -3183,7 +3186,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
+			(property "Description" "800mA Low-Dropout Linear Regulator, 3.3V fixed output, TO-220/TO-252/TO-263/SOT-223"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3201,7 +3204,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOT?223*TabPin2*"
+			(property "ki_fp_filters" "SOT?223* TO?263* TO?252* TO?220*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -3210,7 +3213,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "AMS1117-3.3_0_1"
+			(symbol "TLV1117-33_0_1"
 				(rectangle
 					(start -5.08 -5.08)
 					(end 5.08 1.905)
@@ -3223,7 +3226,7 @@
 					)
 				)
 			)
-			(symbol "AMS1117-3.3_1_1"
+			(symbol "TLV1117-33_1_1"
 				(pin power_in line
 					(at -7.62 0 0)
 					(length 2.54)
@@ -5881,31 +5884,45 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x02"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
+		(symbol "Power_Supervisor:LM809"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "J"
-				(at 0 2.54 0)
+			(property "Reference" "U"
+				(at 2.54 12.7 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "Conn_01x02"
-				(at 0 -5.08 0)
+			(property "Value" "LM809"
+				(at 5.08 10.16 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 7.62 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm809.pdf"
+				(at 7.62 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Microprocessor Reset (active-low) Circuit, SOT-23"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5914,7 +5931,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "ki_keywords" "reset supervisor"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5923,7 +5940,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "ki_fp_filters" "SOT?23*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -5932,28 +5949,10 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Conn_01x02_1_1"
+			(symbol "LM809_0_1"
 				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -3.81)
+					(start 5.08 7.62)
+					(end -5.08 -7.62)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -5962,32 +5961,30 @@
 						(type background)
 					)
 				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
+			)
+			(symbol "LM809_1_1"
+				(pin power_in line
+					(at 0 10.16 270)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6002,10 +5999,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_2"
+				(pin open_collector line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "~{RESET}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6303,6 +6300,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "1812L260/16MR"
+			(at 54.61 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "aea59913-457d-51fd-af78-afc587a8933f")
 		)
@@ -6556,6 +6562,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 107.95 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
 			(at 107.95 48.26 0)
 			(effects
 				(font
@@ -6843,6 +6858,15 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
+			(at 158.75 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "EEU-FR1E471"
 			(at 158.75 48.26 0)
 			(effects
 				(font
@@ -7261,6 +7285,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 219.71 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL31A106KAHNNNE"
 			(at 219.71 49.53 0)
 			(effects
 				(font
@@ -7710,6 +7743,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 285.75 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "cedfff1e-303f-51be-ba4f-8243c870fcdc")
 		)
@@ -7943,6 +7985,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 312.42 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c110ed7b-557a-5562-9466-8970742d1ec9")
 		)
@@ -8110,6 +8161,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL31A226KAHNNNE"
+			(at 330.2 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "bb9d6f3c-c0f5-5a19-b82b-0b81028285f8")
 		)
@@ -8240,7 +8300,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 359.41 52.07 0)
 			(effects
 				(font
@@ -8267,6 +8327,15 @@
 			)
 		)
 		(property "Description" "Schottky diode"
+			(at 359.41 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "B340A-13-F"
 			(at 359.41 49.53 0)
 			(effects
 				(font
@@ -8931,6 +9000,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "RC0603FR-075K1L"
+			(at 62.23 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "807dc8d1-89ca-5dbe-b4ca-f04ca667779a")
 		)
@@ -9088,6 +9166,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 74.93 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-075K1L"
 			(at 74.93 114.3 0)
 			(effects
 				(font
@@ -9595,6 +9682,15 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "MF-NSMF075-2"
+			(at 128.27 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f62e6ad6-ec4e-5a25-8261-2f3c4f2a6803")
 		)
@@ -9725,7 +9821,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 160.02 116.84 0)
 			(effects
 				(font
@@ -9752,6 +9848,15 @@
 			)
 		)
 		(property "Description" "Schottky diode"
+			(at 160.02 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "B340A-13-F"
 			(at 160.02 114.3 0)
 			(effects
 				(font
@@ -9919,7 +10024,7 @@
 	)
 	(rectangle
 		(start 204.47 86.36)
-		(end 335.28 124.46)
+		(end 344.17 139.7)
 		(stroke
 			(width 0.2)
 			(type dash)
@@ -9930,16 +10035,16 @@
 		(uuid "60c746fe-ee1a-5512-a622-1d305efb74be")
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 209.55 101.6 0)
+		(lib_id "Device:C_Polarized")
+		(at 210.82 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "57f07305-a8f1-5be2-ac2d-df60676200a6")
-		(property "Reference" "C2"
-			(at 210.185 99.06 0)
+		(uuid "68b7af01-3810-5d10-a160-5f97a8b33320")
+		(property "Reference" "C14"
+			(at 211.455 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9947,8 +10052,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
-			(at 210.185 104.14 0)
+		(property "Value" "10uF 10V tantalum"
+			(at 211.455 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9956,8 +10061,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 210.5152 105.41 0)
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-3216-18_Kemet-A"
+			(at 211.7852 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9966,7 +10071,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 209.55 101.6 0)
+			(at 210.82 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9974,8 +10079,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 209.55 101.6 0)
+		(property "Description" "Polarized capacitor"
+			(at 210.82 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPSA106K010R0900"
+			(at 210.82 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9992,7 +10106,7 @@
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "C2")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -10000,8 +10114,8 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 97.79)
-			(xy 209.55 95.25)
+			(xy 210.82 97.79)
+			(xy 210.82 95.25)
 		)
 		(stroke
 			(width 0)
@@ -10011,7 +10125,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 209.55 95.25 0)
+		(at 210.82 95.25 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10019,7 +10133,7 @@
 		(dnp no)
 		(uuid "8a0e5603-a77f-5e37-8eab-9c5c7be9c340")
 		(property "Reference" "#PWR015"
-			(at 209.55 99.06 0)
+			(at 210.82 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10028,7 +10142,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 209.55 91.694 0)
+			(at 210.82 91.694 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10036,7 +10150,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 209.55 95.25 0)
+			(at 210.82 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10045,7 +10159,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 209.55 95.25 0)
+			(at 210.82 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10054,7 +10168,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 209.55 95.25 0)
+			(at 210.82 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10076,8 +10190,8 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 105.41)
-			(xy 209.55 107.95)
+			(xy 210.82 105.41)
+			(xy 210.82 107.95)
 		)
 		(stroke
 			(width 0)
@@ -10087,7 +10201,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 209.55 107.95 0)
+		(at 210.82 107.95 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10095,7 +10209,7 @@
 		(dnp no)
 		(uuid "6def9292-9c34-575b-b4ac-cad8324b65f8")
 		(property "Reference" "#PWR016"
-			(at 209.55 114.3 0)
+			(at 210.82 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10104,7 +10218,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 209.55 111.76 0)
+			(at 210.82 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10112,7 +10226,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 209.55 107.95 0)
+			(at 210.82 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10121,7 +10235,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 209.55 107.95 0)
+			(at 210.82 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10130,7 +10244,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 209.55 107.95 0)
+			(at 210.82 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10151,24 +10265,16 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:AMS1117-3.3")
-		(at 238.76 101.6 0)
+		(lib_id "Device:C")
+		(at 237.49 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5df62ae2-af5f-529d-b043-6b6c8f46fa16")
-		(property "Reference" "U3"
-			(at 234.95 98.425 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "AMS1117-3.3"
-			(at 238.76 98.425 0)
+		(uuid "57f07305-a8f1-5be2-ac2d-df60676200a6")
+		(property "Reference" "C2"
+			(at 238.125 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10176,8 +10282,17 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-			(at 238.76 96.52 0)
+		(property "Value" "1uF"
+			(at 238.125 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 238.4552 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10185,8 +10300,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.advanced-monolithic.com/pdf/ds1117.pdf"
-			(at 241.3 107.95 0)
+		(property "Datasheet" "~"
+			(at 237.49 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10194,8 +10309,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223"
-			(at 238.76 101.6 0)
+		(property "Description" "Unpolarized capacitor"
+			(at 237.49 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10203,28 +10318,25 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "AMS1117-3.3"
-			(at 238.76 101.6 0)
+		(property "MPN" "CL10A105KA8NNNC"
+			(at 237.49 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(pin "3"
-			(uuid "13fc4d5f-4a66-50ea-bb97-c6d2e58e479b")
 		)
 		(pin "1"
-			(uuid "75d69e39-90e2-5bfc-a441-8b4b43410871")
+			(uuid "13fc4d5f-4a66-50ea-bb97-c6d2e58e479b")
 		)
 		(pin "2"
-			(uuid "cd5f549a-28cb-5cf4-8482-2dc09523e61f")
+			(uuid "75d69e39-90e2-5bfc-a441-8b4b43410871")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "U3")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -10232,40 +10344,18 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 101.6)
-			(xy 228.6 101.6)
+			(xy 237.49 97.79)
+			(xy 237.49 95.25)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fb36de96-216e-5572-827d-f35781b8804a")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 228.6 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f46fb84e-46bd-5863-9b47-53108437e5d1")
-	)
-	(wire
-		(pts
-			(xy 238.76 109.22)
-			(xy 238.76 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef6810bd-5470-501a-81c1-0a0b57dfb420")
+		(uuid "cd5f549a-28cb-5cf4-8482-2dc09523e61f")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 238.76 111.76 0)
+		(lib_id "power:+5V")
+		(at 237.49 95.25 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10273,7 +10363,7 @@
 		(dnp no)
 		(uuid "7f5f7695-fe43-531a-8c10-fa4a40b0962a")
 		(property "Reference" "#PWR017"
-			(at 238.76 118.11 0)
+			(at 237.49 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10281,8 +10371,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
-			(at 238.76 115.57 0)
+		(property "Value" "+5V"
+			(at 237.49 91.694 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10290,7 +10380,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 111.76 0)
+			(at 237.49 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10299,7 +10389,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 238.76 111.76 0)
+			(at 237.49 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10307,8 +10397,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 238.76 111.76 0)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 237.49 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10317,7 +10407,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "abab8933-baaf-5e48-afe5-d244fdaf86d1")
+			(uuid "fb36de96-216e-5572-827d-f35781b8804a")
 		)
 		(instances
 			(project "wheel-controller"
@@ -10330,109 +10420,18 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 101.6)
-			(xy 248.92 101.6)
+			(xy 237.49 105.41)
+			(xy 237.49 107.95)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f38cab4d-3943-5f62-b410-69eae49cab9a")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 248.92 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "897a8fa0-c795-594f-8825-2fd95936a245")
+		(uuid "f46fb84e-46bd-5863-9b47-53108437e5d1")
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 262.89 101.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4f6867cf-0da6-5d13-988f-43ec17d29999")
-		(property "Reference" "C4"
-			(at 263.525 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "22uF"
-			(at 263.525 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 263.8552 105.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 262.89 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 262.89 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a4f752e0-cff3-5da0-aef8-1b55f51ae678")
-		)
-		(pin "2"
-			(uuid "6258c21a-1c10-54dc-bfc3-b58673870eeb")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 262.89 97.79)
-			(xy 262.89 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "737b82af-74f3-5d32-9cc9-d0268b69e049")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 262.89 95.25 0)
+		(lib_id "power:GND")
+		(at 237.49 107.95 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10440,7 +10439,7 @@
 		(dnp no)
 		(uuid "89b472be-bcc8-594a-98ec-b106f76fd1a2")
 		(property "Reference" "#PWR018"
-			(at 262.89 99.06 0)
+			(at 237.49 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10448,8 +10447,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 262.89 91.694 0)
+		(property "Value" "GND"
+			(at 237.49 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10457,7 +10456,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 262.89 95.25 0)
+			(at 237.49 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10466,7 +10465,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 262.89 95.25 0)
+			(at 237.49 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10474,8 +10473,186 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 262.89 95.25 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 237.49 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ef6810bd-5470-501a-81c1-0a0b57dfb420")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Regulator_Linear:TLV1117-33")
+		(at 265.43 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5df62ae2-af5f-529d-b043-6b6c8f46fa16")
+		(property "Reference" "U3"
+			(at 261.62 98.425 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TLV1117LV33"
+			(at 265.43 98.425 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+			(at 265.43 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tlv1117.pdf"
+			(at 265.43 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "800mA Low-Dropout Linear Regulator, 3.3V fixed output, TO-220/TO-252/TO-263/SOT-223"
+			(at 265.43 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TLV1117LV33DCYR"
+			(at 265.43 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "abab8933-baaf-5e48-afe5-d244fdaf86d1")
+		)
+		(pin "1"
+			(uuid "f38cab4d-3943-5f62-b410-69eae49cab9a")
+		)
+		(pin "2"
+			(uuid "897a8fa0-c795-594f-8825-2fd95936a245")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 257.81 101.6)
+			(xy 255.27 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4f752e0-cff3-5da0-aef8-1b55f51ae678")
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 255.27 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6258c21a-1c10-54dc-bfc3-b58673870eeb")
+	)
+	(wire
+		(pts
+			(xy 265.43 109.22)
+			(xy 265.43 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "737b82af-74f3-5d32-9cc9-d0268b69e049")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 265.43 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b9f0edbe-3d7c-5745-a12f-038420497780")
+		(property "Reference" "#PWR019"
+			(at 265.43 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 265.43 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 265.43 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 265.43 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 265.43 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10489,7 +10666,7 @@
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR018")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -10497,8 +10674,8 @@
 	)
 	(wire
 		(pts
-			(xy 262.89 105.41)
-			(xy 262.89 107.95)
+			(xy 273.05 101.6)
+			(xy 275.59 101.6)
 		)
 		(stroke
 			(width 0)
@@ -10506,98 +10683,46 @@
 		)
 		(uuid "d6fdbed2-009e-55c5-be47-5042c0765664")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 262.89 107.95 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b9f0edbe-3d7c-5745-a12f-038420497780")
-		(property "Reference" "#PWR019"
-			(at 262.89 114.3 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(global_label "+3V3"
+		(shape passive)
+		(at 275.59 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "Value" "GND"
-			(at 262.89 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 262.89 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 262.89 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 262.89 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f9666768-dbaa-5dff-8ccf-7cbb4d7a8be9")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR019")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "f9666768-dbaa-5dff-8ccf-7cbb4d7a8be9")
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 274.32 101.6 0)
+		(lib_id "Device:C")
+		(at 289.56 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6ae92075-8d38-5277-b9b8-724c38a90528")
-		(property "Reference" "R4"
-			(at 276.352 101.6 90)
+		(uuid "4f6867cf-0da6-5d13-988f-43ec17d29999")
+		(property "Reference" "C4"
+			(at 290.195 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "1k"
-			(at 274.32 101.6 90)
+		(property "Value" "22uF"
+			(at 290.195 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 272.542 101.6 90)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 290.5252 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10606,7 +10731,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 274.32 101.6 0)
+			(at 289.56 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10614,8 +10739,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 274.32 101.6 0)
+		(property "Description" "Unpolarized capacitor"
+			(at 289.56 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 289.56 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10632,7 +10766,7 @@
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "R4")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -10640,8 +10774,8 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 97.79)
-			(xy 274.32 95.25)
+			(xy 289.56 97.79)
+			(xy 289.56 95.25)
 		)
 		(stroke
 			(width 0)
@@ -10651,7 +10785,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 274.32 95.25 0)
+		(at 289.56 95.25 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10659,7 +10793,7 @@
 		(dnp no)
 		(uuid "86c516e8-4b57-5ee2-b06b-3a58c6c2234d")
 		(property "Reference" "#PWR020"
-			(at 274.32 99.06 0)
+			(at 289.56 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10668,7 +10802,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 274.32 91.694 0)
+			(at 289.56 91.694 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10676,7 +10810,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 274.32 95.25 0)
+			(at 289.56 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10685,7 +10819,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 274.32 95.25 0)
+			(at 289.56 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10694,7 +10828,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 274.32 95.25 0)
+			(at 289.56 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10716,8 +10850,8 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 105.41)
-			(xy 274.32 107.95)
+			(xy 289.56 105.41)
+			(xy 289.56 107.95)
 		)
 		(stroke
 			(width 0)
@@ -10725,44 +10859,98 @@
 		)
 		(uuid "31ac55b2-c54e-5c0c-b8a6-927cbcad7a8a")
 	)
-	(global_label "LED_A"
-		(shape passive)
-		(at 274.32 107.95 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b6dcdf6b-603f-5d71-8d0b-b9f11d6d8086")
-	)
 	(symbol
-		(lib_id "Device:LED")
-		(at 297.18 101.6 0)
+		(lib_id "power:GND")
+		(at 289.56 107.95 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c0fcb188-c90d-5975-8ee3-cba72e511a63")
-		(property "Reference" "D11"
-			(at 297.18 99.06 0)
+		(uuid "575572b3-296f-5700-8da7-2df7f581422c")
+		(property "Reference" "#PWR021"
+			(at 289.56 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 289.56 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "PWR"
-			(at 297.18 104.14 0)
+		(property "Footprint" ""
+			(at 289.56 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 289.56 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b6dcdf6b-603f-5d71-8d0b-b9f11d6d8086")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 302.26 101.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6ae92075-8d38-5277-b9b8-724c38a90528")
+		(property "Reference" "R4"
+			(at 304.292 101.6 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 297.18 101.6 0)
+		(property "Value" "1k"
+			(at 302.26 101.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 300.482 101.6 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10771,7 +10959,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 297.18 101.6 0)
+			(at 302.26 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10779,8 +10967,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Light emitting diode"
-			(at 297.18 101.6 0)
+		(property "Description" "Resistor"
+			(at 302.26 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10788,8 +10976,8 @@
 				(hide yes)
 			)
 		)
-		(property "Sim.Pins" "1=K 2=A"
-			(at 297.18 101.6 0)
+		(property "MPN" "RC0603FR-071KL"
+			(at 302.26 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10806,7 +10994,7 @@
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "D11")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -10814,8 +11002,8 @@
 	)
 	(wire
 		(pts
-			(xy 293.37 101.6)
-			(xy 290.83 101.6)
+			(xy 302.26 97.79)
+			(xy 302.26 95.25)
 		)
 		(stroke
 			(width 0)
@@ -10823,408 +11011,9 @@
 		)
 		(uuid "c86120fc-1ca2-5804-9e15-562a6d3f161c")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 290.83 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "451de067-8592-5487-b697-665fc252179d")
-	)
-	(wire
-		(pts
-			(xy 300.99 101.6)
-			(xy 303.53 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58cd449d-8e8e-5c25-ada7-1295535174f3")
-	)
-	(global_label "LED_A"
-		(shape passive)
-		(at 303.53 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2737543b-13a8-5d83-86da-1424e65ea22c")
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 318.77 101.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5fffcafc-13f3-52ed-9759-ed6250201409")
-		(property "Reference" "#FLG05"
-			(at 318.77 99.695 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 318.77 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 318.77 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 318.77 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 318.77 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "344c26f8-7e9d-5598-befe-59f020cc4315")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#FLG05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 318.77 101.6)
-			(xy 318.77 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0511380-98c8-5899-877f-43cdcb3b1908")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 318.77 104.14 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "18ffdaa1-3b0a-5e15-837f-bc9d863ee09b")
-	)
-	(text "USB to serial with auto-reset"
-		(exclude_from_sim no)
-		(at 340.36 83.82 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "c05e260c-923b-592b-bf02-3db2a10fa0fe")
-	)
-	(rectangle
-		(start 340.36 86.36)
-		(end 492.76 139.7)
-		(stroke
-			(width 0.2)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "03467f8c-20ad-5263-8fe1-bcb1ba0f3a70")
-	)
-	(symbol
-		(lib_id "Interface_USB:CH340C")
-		(at 368.3 113.03 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "19d6b122-4d71-5040-8819-8328923aa3cf")
-		(property "Reference" "U4"
-			(at 363.22 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "CH340C"
-			(at 369.57 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
-			(at 349.758 82.804 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://datasheet.lcsc.com/szlcsc/Jiangsu-Qin-Heng-CH340C_C84681.pdf"
-			(at 361.696 79.756 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "USB serial converter, crystal-less, UART, SOIC-16"
-			(at 366.776 76.962 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "CH340C"
-			(at 368.3 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "15"
-			(uuid "251b1d2f-b617-5546-a98b-2bf5fd0e916a")
-		)
-		(pin "5"
-			(uuid "06f14ac5-9bd9-53c7-8d9e-0d781fdd9724")
-		)
-		(pin "6"
-			(uuid "a7b01795-0814-5e3c-be9e-16c842601114")
-		)
-		(pin "7"
-			(uuid "9363ca06-9837-5c69-9c63-cc32157e88d3")
-		)
-		(pin "8"
-			(uuid "c5e796aa-7fc2-5dbe-b961-44bf97456e93")
-		)
-		(pin "16"
-			(uuid "2c25d010-cd9a-5e61-a474-449a04f57d7a")
-		)
-		(pin "4"
-			(uuid "7a2b9d61-76df-5ff6-b970-eab9a0740851")
-		)
-		(pin "1"
-			(uuid "af0f2c96-3f18-5bac-8e2d-c9045796239c")
-		)
-		(pin "2"
-			(uuid "9cc61bfd-ab89-5efb-b6a9-0aa1a7b0f753")
-		)
-		(pin "3"
-			(uuid "fd827005-83e0-555f-913a-c156f71fcb31")
-		)
-		(pin "9"
-			(uuid "ec323af6-fdcc-5463-ba63-593880924ce9")
-		)
-		(pin "10"
-			(uuid "4b770a9c-981a-5229-9b7c-a35b74a268f9")
-		)
-		(pin "11"
-			(uuid "71250f47-1f7e-59c3-adc6-3f23be41c2db")
-		)
-		(pin "12"
-			(uuid "ae4327f5-71c2-523d-a3f6-04987268730d")
-		)
-		(pin "13"
-			(uuid "5c227d66-ffa0-53d5-8e47-001f360c25f4")
-		)
-		(pin "14"
-			(uuid "52669cbd-4fc6-54d5-b022-7d286798b410")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "U4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 358.14 105.41)
-		(uuid "0a2737b4-95d7-5c9f-94ae-d7553381aafe")
-	)
-	(wire
-		(pts
-			(xy 358.14 110.49)
-			(xy 355.6 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c254a7ec-fc33-56ae-b069-ea9646a5ad97")
-	)
-	(global_label "USB_DP"
-		(shape passive)
-		(at 355.6 110.49 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "833ae475-cb84-56fc-9dcd-e361fdb81a95")
-	)
-	(wire
-		(pts
-			(xy 358.14 113.03)
-			(xy 355.6 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0da1cba3-3cdc-512e-a89a-3a9f18ad2c71")
-	)
-	(global_label "USB_DM"
-		(shape passive)
-		(at 355.6 113.03 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c9595851-bdc5-5b49-ba7f-690a80d3dcb9")
-	)
-	(wire
-		(pts
-			(xy 365.76 97.79)
-			(xy 365.76 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "76bc636e-8b6e-583a-8382-1e4b9df6ae96")
-	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 365.76 95.25 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "575572b3-296f-5700-8da7-2df7f581422c")
-		(property "Reference" "#PWR021"
-			(at 365.76 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 365.76 91.694 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 365.76 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 365.76 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 365.76 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b5977d36-8ced-5273-8471-ceb540ddadf4")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR021")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 368.3 97.79)
-			(xy 368.3 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6840150a-de59-5cd3-b06e-d52a2d53c0b5")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 368.3 95.25 0)
+		(at 302.26 95.25 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11232,7 +11021,7 @@
 		(dnp no)
 		(uuid "bc89143f-3afc-5366-9a39-50a27dafc2c8")
 		(property "Reference" "#PWR022"
-			(at 368.3 99.06 0)
+			(at 302.26 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11241,7 +11030,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 368.3 91.694 0)
+			(at 302.26 91.694 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11249,7 +11038,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 368.3 95.25 0)
+			(at 302.26 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11258,7 +11047,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 368.3 95.25 0)
+			(at 302.26 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11267,7 +11056,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 368.3 95.25 0)
+			(at 302.26 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11276,7 +11065,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8a4f472f-2803-56c8-87f0-da65102e822a")
+			(uuid "451de067-8592-5487-b697-665fc252179d")
 		)
 		(instances
 			(project "wheel-controller"
@@ -11289,26 +11078,53 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 128.27)
-			(xy 368.3 130.81)
+			(xy 302.26 105.41)
+			(xy 302.26 107.95)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3ce43f90-49a9-5a7e-b966-dc5c9e685470")
+		(uuid "58cd449d-8e8e-5c25-ada7-1295535174f3")
+	)
+	(global_label "LED_A"
+		(shape passive)
+		(at 302.26 107.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2737543b-13a8-5d83-86da-1424e65ea22c")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 368.3 130.81 0)
+		(lib_id "Device:LED")
+		(at 325.12 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9dffc730-79ef-50b5-8c85-a6bcdc617563")
-		(property "Reference" "#PWR023"
-			(at 368.3 137.16 0)
+		(uuid "c0fcb188-c90d-5975-8ee3-cba72e511a63")
+		(property "Reference" "D11"
+			(at 325.12 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR"
+			(at 325.12 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 325.12 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11316,16 +11132,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
-			(at 368.3 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 368.3 130.81 0)
+		(property "Datasheet" "~"
+			(at 325.12 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11333,8 +11141,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 368.3 130.81 0)
+		(property "Description" "Light emitting diode"
+			(at 325.12 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11342,8 +11150,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 368.3 130.81 0)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 325.12 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "LTST-C190GKT"
+			(at 325.12 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11352,7 +11169,409 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b68dd26-957b-5c71-b1c7-2c56c28582ab")
+			(uuid "344c26f8-7e9d-5598-befe-59f020cc4315")
+		)
+		(pin "2"
+			(uuid "c0511380-98c8-5899-877f-43cdcb3b1908")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "D11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 321.31 101.6)
+			(xy 318.77 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18ffdaa1-3b0a-5e15-837f-bc9d863ee09b")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 318.77 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c05e260c-923b-592b-bf02-3db2a10fa0fe")
+	)
+	(wire
+		(pts
+			(xy 328.93 101.6)
+			(xy 331.47 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03467f8c-20ad-5263-8fe1-bcb1ba0f3a70")
+	)
+	(global_label "LED_A"
+		(shape passive)
+		(at 331.47 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "251b1d2f-b617-5546-a98b-2bf5fd0e916a")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 209.55 128.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5fffcafc-13f3-52ed-9759-ed6250201409")
+		(property "Reference" "#FLG05"
+			(at 209.55 126.365 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 209.55 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 209.55 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 209.55 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 209.55 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "06f14ac5-9bd9-53c7-8d9e-0d781fdd9724")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#FLG05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 209.55 128.27)
+			(xy 209.55 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7b01795-0814-5e3c-be9e-16c842601114")
+	)
+	(global_label "+5V"
+		(shape passive)
+		(at 209.55 130.81 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9363ca06-9837-5c69-9c63-cc32157e88d3")
+	)
+	(text "USB to serial with auto-reset"
+		(exclude_from_sim no)
+		(at 350.52 83.82 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "c5e796aa-7fc2-5dbe-b961-44bf97456e93")
+	)
+	(rectangle
+		(start 350.52 86.36)
+		(end 502.92 139.7)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "2c25d010-cd9a-5e61-a474-449a04f57d7a")
+	)
+	(symbol
+		(lib_id "Interface_USB:CH340C")
+		(at 378.46 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "19d6b122-4d71-5040-8819-8328923aa3cf")
+		(property "Reference" "U4"
+			(at 373.38 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "CH340C"
+			(at 379.73 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
+			(at 359.918 82.804 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://datasheet.lcsc.com/szlcsc/Jiangsu-Qin-Heng-CH340C_C84681.pdf"
+			(at 371.856 79.756 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "USB serial converter, crystal-less, UART, SOIC-16"
+			(at 376.936 76.962 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CH340C"
+			(at 378.46 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "15"
+			(uuid "7a2b9d61-76df-5ff6-b970-eab9a0740851")
+		)
+		(pin "5"
+			(uuid "af0f2c96-3f18-5bac-8e2d-c9045796239c")
+		)
+		(pin "6"
+			(uuid "9cc61bfd-ab89-5efb-b6a9-0aa1a7b0f753")
+		)
+		(pin "7"
+			(uuid "fd827005-83e0-555f-913a-c156f71fcb31")
+		)
+		(pin "8"
+			(uuid "ec323af6-fdcc-5463-ba63-593880924ce9")
+		)
+		(pin "16"
+			(uuid "4b770a9c-981a-5229-9b7c-a35b74a268f9")
+		)
+		(pin "4"
+			(uuid "71250f47-1f7e-59c3-adc6-3f23be41c2db")
+		)
+		(pin "1"
+			(uuid "ae4327f5-71c2-523d-a3f6-04987268730d")
+		)
+		(pin "2"
+			(uuid "5c227d66-ffa0-53d5-8e47-001f360c25f4")
+		)
+		(pin "3"
+			(uuid "52669cbd-4fc6-54d5-b022-7d286798b410")
+		)
+		(pin "9"
+			(uuid "0a2737b4-95d7-5c9f-94ae-d7553381aafe")
+		)
+		(pin "10"
+			(uuid "c254a7ec-fc33-56ae-b069-ea9646a5ad97")
+		)
+		(pin "11"
+			(uuid "833ae475-cb84-56fc-9dcd-e361fdb81a95")
+		)
+		(pin "12"
+			(uuid "0da1cba3-3cdc-512e-a89a-3a9f18ad2c71")
+		)
+		(pin "13"
+			(uuid "c9595851-bdc5-5b49-ba7f-690a80d3dcb9")
+		)
+		(pin "14"
+			(uuid "76bc636e-8b6e-583a-8382-1e4b9df6ae96")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 368.3 105.41)
+		(uuid "b5977d36-8ced-5273-8471-ceb540ddadf4")
+	)
+	(wire
+		(pts
+			(xy 368.3 110.49)
+			(xy 365.76 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6840150a-de59-5cd3-b06e-d52a2d53c0b5")
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 365.76 110.49 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8a4f472f-2803-56c8-87f0-da65102e822a")
+	)
+	(wire
+		(pts
+			(xy 368.3 113.03)
+			(xy 365.76 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ce43f90-49a9-5a7e-b966-dc5c9e685470")
+	)
+	(global_label "USB_DM"
+		(shape passive)
+		(at 365.76 113.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1b68dd26-957b-5c71-b1c7-2c56c28582ab")
+	)
+	(wire
+		(pts
+			(xy 375.92 97.79)
+			(xy 375.92 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b584bcd2-1659-5574-a969-4b9ccb20976c")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 375.92 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9dffc730-79ef-50b5-8c85-a6bcdc617563")
+		(property "Reference" "#PWR023"
+			(at 375.92 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 375.92 91.694 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 375.92 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 375.92 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 375.92 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a005f20c-74e1-5eb3-a0fb-63f51b28fb10")
 		)
 		(instances
 			(project "wheel-controller"
@@ -11365,30 +11584,8 @@
 	)
 	(wire
 		(pts
-			(xy 378.46 102.87)
-			(xy 381.0 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b584bcd2-1659-5574-a969-4b9ccb20976c")
-	)
-	(global_label "U0RXD"
-		(shape passive)
-		(at 381.0 102.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a005f20c-74e1-5eb3-a0fb-63f51b28fb10")
-	)
-	(wire
-		(pts
-			(xy 378.46 105.41)
-			(xy 381.0 105.41)
+			(xy 378.46 97.79)
+			(xy 378.46 95.25)
 		)
 		(stroke
 			(width 0)
@@ -11396,160 +11593,9 @@
 		)
 		(uuid "da94074d-b2ac-50cc-99ae-0689c1370b15")
 	)
-	(global_label "U0TXD"
-		(shape passive)
-		(at 381.0 105.41 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1ae3d6a2-5632-5e12-9c1c-e31eaf4adab8")
-	)
-	(no_connect
-		(at 378.46 110.49)
-		(uuid "4390d32f-d034-5e8a-88bc-5e38717330b1")
-	)
-	(no_connect
-		(at 378.46 113.03)
-		(uuid "8c0c9b2e-3e0f-5303-bfd8-197725dd9e96")
-	)
-	(no_connect
-		(at 378.46 115.57)
-		(uuid "b65c0711-a592-5247-bf28-2af6851a4a3e")
-	)
-	(no_connect
-		(at 378.46 118.11)
-		(uuid "58da6d75-53ee-594f-abf6-6df18b437c1e")
-	)
-	(wire
-		(pts
-			(xy 378.46 120.65)
-			(xy 381.0 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "021e837c-80d7-54a4-9eb3-947aa8fb9c62")
-	)
-	(global_label "DTR"
-		(shape passive)
-		(at 381.0 120.65 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "371f61cd-d37a-561b-aa31-b992cf7c4422")
-	)
-	(wire
-		(pts
-			(xy 378.46 123.19)
-			(xy 381.0 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dbbe41b9-084a-5a8b-92c1-a1e55a5644b4")
-	)
-	(global_label "RTS"
-		(shape passive)
-		(at 381.0 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "71501c09-c598-5e33-9bd4-d17a1b73e130")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 396.24 113.03 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f63cbc3c-f9b9-5fc2-8ced-eee9c0ad0988")
-		(property "Reference" "C3"
-			(at 396.875 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 396.875 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 397.2052 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 396.24 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 396.24 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "9e84343a-332a-50ee-85f3-b62ce4551172")
-		)
-		(pin "2"
-			(uuid "1243b448-0b96-5cbb-a7c8-500e6b086fae")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 396.24 109.22)
-			(xy 396.24 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5c44bdc-bef2-564c-b624-a6a1d5b4c252")
-	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 396.24 106.68 0)
+		(at 378.46 95.25 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11557,7 +11603,7 @@
 		(dnp no)
 		(uuid "59a9518c-662f-5d10-8215-8499a7bb004b")
 		(property "Reference" "#PWR024"
-			(at 396.24 110.49 0)
+			(at 378.46 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11566,7 +11612,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 396.24 103.124 0)
+			(at 378.46 91.694 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11574,7 +11620,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 396.24 106.68 0)
+			(at 378.46 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11583,7 +11629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 106.68 0)
+			(at 378.46 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11592,7 +11638,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 396.24 106.68 0)
+			(at 378.46 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11601,7 +11647,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "99f6e574-1053-54a0-8e2e-1358e253afc9")
+			(uuid "1ae3d6a2-5632-5e12-9c1c-e31eaf4adab8")
 		)
 		(instances
 			(project "wheel-controller"
@@ -11614,18 +11660,18 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 116.84)
-			(xy 396.24 119.38)
+			(xy 378.46 128.27)
+			(xy 378.46 130.81)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "74026ddc-707f-574e-a9df-8029214e0c1a")
+		(uuid "4390d32f-d034-5e8a-88bc-5e38717330b1")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 396.24 119.38 0)
+		(at 378.46 130.81 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11633,7 +11679,7 @@
 		(dnp no)
 		(uuid "53b010a0-c572-523b-b112-b6a4515e901d")
 		(property "Reference" "#PWR025"
-			(at 396.24 125.73 0)
+			(at 378.46 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11642,7 +11688,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 396.24 123.19 0)
+			(at 378.46 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11650,7 +11696,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 396.24 119.38 0)
+			(at 378.46 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11659,7 +11705,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 119.38 0)
+			(at 378.46 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11668,7 +11714,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 396.24 119.38 0)
+			(at 378.46 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11677,7 +11723,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "edca953e-c24e-5c48-96a4-343825b2bebe")
+			(uuid "8c0c9b2e-3e0f-5303-bfd8-197725dd9e96")
 		)
 		(instances
 			(project "wheel-controller"
@@ -11688,33 +11734,139 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 388.62 102.87)
+			(xy 391.16 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b65c0711-a592-5247-bf28-2af6851a4a3e")
+	)
+	(global_label "U0RXD"
+		(shape passive)
+		(at 391.16 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "58da6d75-53ee-594f-abf6-6df18b437c1e")
+	)
+	(wire
+		(pts
+			(xy 388.62 105.41)
+			(xy 391.16 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "021e837c-80d7-54a4-9eb3-947aa8fb9c62")
+	)
+	(global_label "U0TXD"
+		(shape passive)
+		(at 391.16 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "371f61cd-d37a-561b-aa31-b992cf7c4422")
+	)
+	(no_connect
+		(at 388.62 110.49)
+		(uuid "dbbe41b9-084a-5a8b-92c1-a1e55a5644b4")
+	)
+	(no_connect
+		(at 388.62 113.03)
+		(uuid "71501c09-c598-5e33-9bd4-d17a1b73e130")
+	)
+	(no_connect
+		(at 388.62 115.57)
+		(uuid "9e84343a-332a-50ee-85f3-b62ce4551172")
+	)
+	(no_connect
+		(at 388.62 118.11)
+		(uuid "1243b448-0b96-5cbb-a7c8-500e6b086fae")
+	)
+	(wire
+		(pts
+			(xy 388.62 120.65)
+			(xy 391.16 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5c44bdc-bef2-564c-b624-a6a1d5b4c252")
+	)
+	(global_label "DTR"
+		(shape passive)
+		(at 391.16 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "99f6e574-1053-54a0-8e2e-1358e253afc9")
+	)
+	(wire
+		(pts
+			(xy 388.62 123.19)
+			(xy 391.16 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74026ddc-707f-574e-a9df-8029214e0c1a")
+	)
+	(global_label "RTS"
+		(shape passive)
+		(at 391.16 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "edca953e-c24e-5c48-96a4-343825b2bebe")
+	)
 	(symbol
-		(lib_id "Device:R")
-		(at 408.94 113.03 0)
+		(lib_id "Device:C")
+		(at 406.4 113.03 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3f166aff-91d6-5e77-a0b0-49cef8a271fa")
-		(property "Reference" "R5"
-			(at 410.972 113.03 90)
+		(uuid "f63cbc3c-f9b9-5fc2-8ced-eee9c0ad0988")
+		(property "Reference" "C3"
+			(at 407.035 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "10k"
-			(at 408.94 113.03 90)
+		(property "Value" "100nF"
+			(at 407.035 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 407.162 113.03 90)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 407.3652 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11723,7 +11875,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 408.94 113.03 0)
+			(at 406.4 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11731,8 +11883,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 408.94 113.03 0)
+		(property "Description" "Unpolarized capacitor"
+			(at 406.4 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 406.4 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11749,7 +11910,7 @@
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "R5")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -11757,8 +11918,8 @@
 	)
 	(wire
 		(pts
-			(xy 408.94 109.22)
-			(xy 408.94 106.68)
+			(xy 406.4 109.22)
+			(xy 406.4 106.68)
 		)
 		(stroke
 			(width 0)
@@ -11766,21 +11927,75 @@
 		)
 		(uuid "2bb66a58-1027-542f-a2ae-eac046eaea5b")
 	)
-	(global_label "DTR"
-		(shape passive)
-		(at 408.94 106.68 90)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 406.4 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ade47029-d085-5f0f-8745-a74c0e93853c")
+		(property "Reference" "#PWR026"
+			(at 406.4 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
-			(justify left)
 		)
-		(uuid "08fdc992-b0ce-5237-af9d-b5182a2b9057")
+		(property "Value" "+3V3"
+			(at 406.4 103.124 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 406.4 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 406.4 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 406.4 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "08fdc992-b0ce-5237-af9d-b5182a2b9057")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
-			(xy 408.94 116.84)
-			(xy 408.94 119.38)
+			(xy 406.4 116.84)
+			(xy 406.4 119.38)
 		)
 		(stroke
 			(width 0)
@@ -11788,67 +12003,17 @@
 		)
 		(uuid "116a1807-dede-50b0-a105-b5fb440ac14b")
 	)
-	(global_label "Q2B"
-		(shape passive)
-		(at 408.94 119.38 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b810863d-6e8f-5301-add8-b5c9fe998e98")
-	)
 	(symbol
-		(lib_id "Transistor_BJT:MMBT3904")
-		(at 434.34 113.03 0)
+		(lib_id "power:GND")
+		(at 406.4 119.38 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eb1c62c0-e46e-577a-be1f-8404190ca788")
-		(property "Reference" "Q2"
-			(at 439.42 111.125 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "MMBT3904"
-			(at 439.42 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 439.42 114.935 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
-			(at 434.34 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
-			(at 434.34 113.03 0)
+		(uuid "2924bbe2-9f29-511c-b483-7a6b349628c9")
+		(property "Reference" "#PWR027"
+			(at 406.4 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11856,8 +12021,107 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MMBT3904"
-			(at 434.34 113.03 0)
+		(property "Value" "GND"
+			(at 406.4 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 406.4 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 406.4 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 406.4 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b810863d-6e8f-5301-add8-b5c9fe998e98")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 419.1 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3f166aff-91d6-5e77-a0b0-49cef8a271fa")
+		(property "Reference" "R5"
+			(at 421.132 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 419.1 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 417.322 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 419.1 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 419.1 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 419.1 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11868,11 +12132,136 @@
 		(pin "1"
 			(uuid "a9208c86-a3f1-5c78-b554-73da2d78ddea")
 		)
-		(pin "3"
+		(pin "2"
 			(uuid "5b3aed7a-8ce6-50f3-8d9a-7168e7e72144")
 		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 419.1 109.22)
+			(xy 419.1 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5612273e-b7a8-5310-997a-1e3c3bd91ca7")
+	)
+	(global_label "DTR"
+		(shape passive)
+		(at 419.1 106.68 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "beeb18fa-1e76-5162-aaf4-655758decf61")
+	)
+	(wire
+		(pts
+			(xy 419.1 116.84)
+			(xy 419.1 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "037b4f5b-7633-519d-aea9-4b04db52db44")
+	)
+	(global_label "Q2B"
+		(shape passive)
+		(at 419.1 119.38 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d623269e-da1a-5cba-9687-75d454ebd653")
+	)
+	(symbol
+		(lib_id "Transistor_BJT:MMBT3904")
+		(at 444.5 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb1c62c0-e46e-577a-be1f-8404190ca788")
+		(property "Reference" "Q2"
+			(at 449.58 111.125 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MMBT3904"
+			(at 449.58 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 449.58 114.935 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+			(at 444.5 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
+			(at 444.5 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MMBT3904"
+			(at 444.5 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "49da5e3f-1a52-5b25-abd3-f1a33ff0a493")
+		)
+		(pin "3"
+			(uuid "9048f209-5286-555a-b21b-68d8f80fbeb9")
+		)
 		(pin "2"
-			(uuid "5612273e-b7a8-5310-997a-1e3c3bd91ca7")
+			(uuid "49fb1fd7-124d-5152-8810-e2f187161598")
 		)
 		(instances
 			(project "wheel-controller"
@@ -11885,73 +12274,73 @@
 	)
 	(wire
 		(pts
-			(xy 429.26 113.03)
-			(xy 426.72 113.03)
+			(xy 439.42 113.03)
+			(xy 436.88 113.03)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "beeb18fa-1e76-5162-aaf4-655758decf61")
+		(uuid "55efbe71-347d-52ad-bfe0-e9b5a69dd981")
 	)
 	(global_label "Q2B"
 		(shape passive)
-		(at 426.72 113.03 180)
+		(at 436.88 113.03 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "037b4f5b-7633-519d-aea9-4b04db52db44")
+		(uuid "9403083b-cfa8-565e-8ea2-da3d76b54bdd")
 	)
 	(wire
 		(pts
-			(xy 436.88 107.95)
-			(xy 436.88 105.41)
+			(xy 447.04 107.95)
+			(xy 447.04 105.41)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d623269e-da1a-5cba-9687-75d454ebd653")
+		(uuid "4c6c0b03-3c9d-56db-ac5b-579a1537135f")
 	)
 	(global_label "EN"
 		(shape passive)
-		(at 436.88 105.41 90)
+		(at 447.04 105.41 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "49da5e3f-1a52-5b25-abd3-f1a33ff0a493")
+		(uuid "ec550a5c-6f5e-568c-a8bf-a649599ab7f0")
 	)
 	(wire
 		(pts
-			(xy 436.88 118.11)
-			(xy 436.88 120.65)
+			(xy 447.04 118.11)
+			(xy 447.04 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9048f209-5286-555a-b21b-68d8f80fbeb9")
+		(uuid "d3a0cee6-2243-5ab9-9399-d250edbb2457")
 	)
 	(global_label "RTS"
 		(shape passive)
-		(at 436.88 120.65 270)
+		(at 447.04 120.65 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "49fb1fd7-124d-5152-8810-e2f187161598")
+		(uuid "f66a2579-0273-5b72-bc38-755c4b524ef0")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 450.85 113.03 0)
+		(at 461.01 113.03 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11959,7 +12348,7 @@
 		(dnp no)
 		(uuid "d3baddf4-4023-562e-b69f-aea2e4277862")
 		(property "Reference" "R6"
-			(at 452.882 113.03 90)
+			(at 463.042 113.03 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11967,7 +12356,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 450.85 113.03 90)
+			(at 461.01 113.03 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11975,7 +12364,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 449.072 113.03 90)
+			(at 459.232 113.03 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11984,7 +12373,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 450.85 113.03 0)
+			(at 461.01 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11993,7 +12382,16 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 450.85 113.03 0)
+			(at 461.01 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 461.01 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12002,10 +12400,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "55efbe71-347d-52ad-bfe0-e9b5a69dd981")
+			(uuid "f17bb018-97e6-57f9-bcf5-5d588356d276")
 		)
 		(pin "2"
-			(uuid "9403083b-cfa8-565e-8ea2-da3d76b54bdd")
+			(uuid "67a1d96d-ca9a-52e4-a5f3-b7a6d6820f21")
 		)
 		(instances
 			(project "wheel-controller"
@@ -12018,51 +12416,51 @@
 	)
 	(wire
 		(pts
-			(xy 450.85 109.22)
-			(xy 450.85 106.68)
+			(xy 461.01 109.22)
+			(xy 461.01 106.68)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4c6c0b03-3c9d-56db-ac5b-579a1537135f")
+		(uuid "ed8841bc-0d72-5572-9823-1aaf4cd76f0c")
 	)
 	(global_label "RTS"
 		(shape passive)
-		(at 450.85 106.68 90)
+		(at 461.01 106.68 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "ec550a5c-6f5e-568c-a8bf-a649599ab7f0")
+		(uuid "b17bd8f4-66a1-595a-8d92-d1ca7df227ce")
 	)
 	(wire
 		(pts
-			(xy 450.85 116.84)
-			(xy 450.85 119.38)
+			(xy 461.01 116.84)
+			(xy 461.01 119.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d3a0cee6-2243-5ab9-9399-d250edbb2457")
+		(uuid "020e7ba9-78d2-5522-9caf-d51428dce741")
 	)
 	(global_label "Q3B"
 		(shape passive)
-		(at 450.85 119.38 270)
+		(at 461.01 119.38 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "f66a2579-0273-5b72-bc38-755c4b524ef0")
+		(uuid "825730fc-004d-5d9f-b59b-e29a6c46d025")
 	)
 	(symbol
 		(lib_id "Transistor_BJT:MMBT3904")
-		(at 476.25 113.03 0)
+		(at 486.41 113.03 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12070,7 +12468,7 @@
 		(dnp no)
 		(uuid "f4bbfca3-b7f5-569d-9f7a-3e0047fca75e")
 		(property "Reference" "Q3"
-			(at 481.33 111.125 0)
+			(at 491.49 111.125 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12079,7 +12477,7 @@
 			)
 		)
 		(property "Value" "MMBT3904"
-			(at 481.33 113.03 0)
+			(at 491.49 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12088,7 +12486,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 481.33 114.935 0)
+			(at 491.49 114.935 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12099,7 +12497,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
-			(at 476.25 113.03 0)
+			(at 486.41 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12109,7 +12507,7 @@
 			)
 		)
 		(property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
-			(at 476.25 113.03 0)
+			(at 486.41 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12118,7 +12516,7 @@
 			)
 		)
 		(property "MPN" "MMBT3904"
-			(at 476.25 113.03 0)
+			(at 486.41 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12127,13 +12525,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "f17bb018-97e6-57f9-bcf5-5d588356d276")
+			(uuid "394353e1-017e-5d2f-a744-a48afd9de8e1")
 		)
 		(pin "3"
-			(uuid "67a1d96d-ca9a-52e4-a5f3-b7a6d6820f21")
+			(uuid "3e92945a-caac-52a4-a72c-5737bb2a78d5")
 		)
 		(pin "2"
-			(uuid "ed8841bc-0d72-5572-9823-1aaf4cd76f0c")
+			(uuid "4fe43045-1a0a-5bbc-911d-3714e41b0991")
 		)
 		(instances
 			(project "wheel-controller"
@@ -12146,69 +12544,69 @@
 	)
 	(wire
 		(pts
-			(xy 471.17 113.03)
-			(xy 468.63 113.03)
+			(xy 481.33 113.03)
+			(xy 478.79 113.03)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b17bd8f4-66a1-595a-8d92-d1ca7df227ce")
+		(uuid "c477d8cf-18ff-50c7-9a61-079745ee62c7")
 	)
 	(global_label "Q3B"
 		(shape passive)
-		(at 468.63 113.03 180)
+		(at 478.79 113.03 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "020e7ba9-78d2-5522-9caf-d51428dce741")
+		(uuid "bcafda9b-50e1-5802-a85e-a9174741a9ae")
 	)
 	(wire
 		(pts
-			(xy 478.79 107.95)
-			(xy 478.79 105.41)
+			(xy 488.95 107.95)
+			(xy 488.95 105.41)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "825730fc-004d-5d9f-b59b-e29a6c46d025")
+		(uuid "58b8675c-35d2-5d5e-b0a5-1913c90a0da3")
 	)
 	(global_label "BOOT"
 		(shape passive)
-		(at 478.79 105.41 90)
+		(at 488.95 105.41 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "394353e1-017e-5d2f-a744-a48afd9de8e1")
+		(uuid "c4ffa565-56e2-57b2-b88d-614e6c0939be")
 	)
 	(wire
 		(pts
-			(xy 478.79 118.11)
-			(xy 478.79 120.65)
+			(xy 488.95 118.11)
+			(xy 488.95 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3e92945a-caac-52a4-a72c-5737bb2a78d5")
+		(uuid "9c5f869c-a16a-5d10-9d89-911fa65ff9ba")
 	)
 	(global_label "DTR"
 		(shape passive)
-		(at 478.79 120.65 270)
+		(at 488.95 120.65 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "4fe43045-1a0a-5bbc-911d-3714e41b0991")
+		(uuid "711e5cb7-af18-5305-914a-feef2f8b8cd4")
 	)
 	(text "ESP32-WROOM-32E"
 		(exclude_from_sim no)
@@ -12219,11 +12617,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c477d8cf-18ff-50c7-9a61-079745ee62c7")
+		(uuid "7631a462-fb89-59c7-9104-d18c9ebbfe60")
 	)
 	(rectangle
 		(start 15.24 158.75)
-		(end 236.22 252.73)
+		(end 237.49 252.73)
 		(stroke
 			(width 0.2)
 			(type dash)
@@ -12231,7 +12629,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "bcafda9b-50e1-5802-a85e-a9174741a9ae")
+		(uuid "cda64018-40fa-5939-a3fa-6bdbbcb19327")
 	)
 	(symbol
 		(lib_id "RF_Module:ESP32-WROOM-32E")
@@ -12297,121 +12695,121 @@
 			)
 		)
 		(pin "3"
-			(uuid "58b8675c-35d2-5d5e-b0a5-1913c90a0da3")
-		)
-		(pin "4"
-			(uuid "c4ffa565-56e2-57b2-b88d-614e6c0939be")
-		)
-		(pin "5"
-			(uuid "9c5f869c-a16a-5d10-9d89-911fa65ff9ba")
-		)
-		(pin "21"
-			(uuid "711e5cb7-af18-5305-914a-feef2f8b8cd4")
-		)
-		(pin "22"
-			(uuid "7631a462-fb89-59c7-9104-d18c9ebbfe60")
-		)
-		(pin "17"
-			(uuid "cda64018-40fa-5939-a3fa-6bdbbcb19327")
-		)
-		(pin "18"
 			(uuid "f27efed6-2f09-5d27-89e7-c1cbb600c76a")
 		)
-		(pin "20"
+		(pin "4"
 			(uuid "8bceea0c-3f0b-57df-b585-758cd24d11ed")
 		)
-		(pin "19"
+		(pin "5"
 			(uuid "c45e94ee-c148-5c6e-99f5-467323a3b2f5")
 		)
-		(pin "32"
+		(pin "21"
 			(uuid "a3eb5fa4-8461-5f5e-a5ea-7014965f8377")
 		)
-		(pin "2"
+		(pin "22"
 			(uuid "efe10da3-9931-5582-b68c-54bbdc166614")
 		)
-		(pin "1"
+		(pin "17"
 			(uuid "cfac77c3-6009-5e1a-b12b-f3753b8dad33")
 		)
-		(pin "15"
+		(pin "18"
 			(uuid "47388db1-7f27-51f5-aa0e-1bc8eee2290b")
 		)
-		(pin "38"
+		(pin "20"
 			(uuid "6c294ef8-1637-5597-adf7-ad523afaa4ef")
 		)
-		(pin "39"
+		(pin "19"
 			(uuid "bb1ba1c5-fb02-513c-b9f4-92b8c454a5c0")
 		)
-		(pin "25"
+		(pin "32"
 			(uuid "5f273152-2e7f-561f-8ced-7b697b9cb5a7")
 		)
-		(pin "35"
+		(pin "2"
 			(uuid "01a5365a-2879-542b-92bf-00378af7f394")
 		)
-		(pin "24"
+		(pin "1"
 			(uuid "c82d0dd7-bc05-53bd-99c5-d1479bd24f3e")
 		)
-		(pin "34"
+		(pin "15"
 			(uuid "5e97abc3-ac95-5c01-927a-0287035df350")
 		)
-		(pin "26"
+		(pin "38"
 			(uuid "cc7466ff-945f-55d5-848b-c700d4e364a8")
 		)
-		(pin "29"
+		(pin "39"
 			(uuid "26c3aaee-7f1e-5852-90e2-21b3c7005183")
 		)
-		(pin "14"
+		(pin "25"
 			(uuid "1c877b5b-8704-5f95-9769-9456998e296d")
 		)
-		(pin "16"
+		(pin "35"
 			(uuid "578bcc49-885e-591f-af39-a4ace5d8be40")
 		)
-		(pin "13"
+		(pin "24"
 			(uuid "bdb4295c-1183-5f93-ad67-a8b9acdd40d6")
 		)
-		(pin "23"
+		(pin "34"
 			(uuid "29c1e391-e836-5a12-8461-5d9ad9818162")
 		)
-		(pin "27"
+		(pin "26"
 			(uuid "af30e717-00ea-5d24-8107-23131694f0a1")
 		)
-		(pin "28"
+		(pin "29"
 			(uuid "cefe58fe-3c6c-5621-ad5c-2e2be0d11a8c")
 		)
-		(pin "30"
+		(pin "14"
 			(uuid "18cecbc3-df1f-55c4-8d6f-954aa8c28e17")
 		)
-		(pin "31"
+		(pin "16"
 			(uuid "792152e2-72bb-544c-9f08-3e079521f140")
 		)
-		(pin "33"
+		(pin "13"
 			(uuid "f3967e7e-6c28-565e-86b2-e82b54c3f480")
 		)
-		(pin "36"
+		(pin "23"
 			(uuid "cdce5909-11ee-56e5-98db-85a215241171")
 		)
-		(pin "37"
+		(pin "27"
 			(uuid "4f0bb21f-b8b3-5d34-9911-7956ed14d82f")
 		)
-		(pin "10"
+		(pin "28"
 			(uuid "ba83c58e-3bd1-5385-aba4-8ef063b5364d")
 		)
-		(pin "11"
+		(pin "30"
 			(uuid "4d6d0bf7-9c84-58a7-83a5-14007acd1f93")
 		)
-		(pin "12"
+		(pin "31"
 			(uuid "0f4b3f3f-b492-505f-8992-fe0c89f8a21c")
 		)
-		(pin "8"
+		(pin "33"
 			(uuid "48ea4a7e-4fc5-55f8-8310-16a3d6d4e7eb")
 		)
-		(pin "9"
+		(pin "36"
 			(uuid "bcfd8993-0ba0-521c-b379-661bb10cf64e")
 		)
-		(pin "6"
+		(pin "37"
 			(uuid "8a8d7e64-4c43-5407-8f23-0060154cb2db")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "ad139f5c-d643-558f-bc5d-d065b84d477f")
+		)
+		(pin "11"
+			(uuid "0cfcdcb8-5d4f-5fdd-aa86-44f82d2b8d49")
+		)
+		(pin "12"
+			(uuid "e12bd4ad-f665-5cee-ab01-45e18afc430c")
+		)
+		(pin "8"
+			(uuid "0f93c9e0-00ad-538f-826d-e90a8d1ef57a")
+		)
+		(pin "9"
+			(uuid "ce609fc5-bb42-5699-a266-d614ba493224")
+		)
+		(pin "6"
+			(uuid "c32e190b-6294-54f8-b246-767a8d9d90a9")
+		)
+		(pin "7"
+			(uuid "d1bcf9d8-cb16-5654-96b0-3273866fc3cb")
 		)
 		(instances
 			(project "wheel-controller"
@@ -12431,7 +12829,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0cfcdcb8-5d4f-5fdd-aa86-44f82d2b8d49")
+		(uuid "714e5d8d-1fa9-59bf-b852-bfd9942a4fc2")
 	)
 	(global_label "EN"
 		(shape passive)
@@ -12442,15 +12840,15 @@
 			)
 			(justify right)
 		)
-		(uuid "e12bd4ad-f665-5cee-ab01-45e18afc430c")
+		(uuid "76908d74-32d3-5781-9055-af52413f4f98")
 	)
 	(no_connect
 		(at 27.94 180.34)
-		(uuid "0f93c9e0-00ad-538f-826d-e90a8d1ef57a")
+		(uuid "a5d721c9-6bc1-5e03-8db8-c14b8300ad2c")
 	)
 	(no_connect
 		(at 27.94 182.88)
-		(uuid "ce609fc5-bb42-5699-a266-d614ba493224")
+		(uuid "639ddba1-48ab-5a11-9b51-486841c2b0f6")
 	)
 	(wire
 		(pts
@@ -12461,7 +12859,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c32e190b-6294-54f8-b246-767a8d9d90a9")
+		(uuid "f7caddf1-d6c4-5a82-89b6-87cc1b24eae2")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -12471,8 +12869,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ade47029-d085-5f0f-8745-a74c0e93853c")
-		(property "Reference" "#PWR026"
+		(uuid "52f24288-6d58-5fd3-89fd-9f1bf5705555")
+		(property "Reference" "#PWR028"
 			(at 43.18 171.45 0)
 			(effects
 				(font
@@ -12517,12 +12915,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d1bcf9d8-cb16-5654-96b0-3273866fc3cb")
+			(uuid "d7fdabcd-1ba9-58d4-bbe4-dc8b3e0d48d9")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR026")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -12537,7 +12935,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "714e5d8d-1fa9-59bf-b852-bfd9942a4fc2")
+		(uuid "42f7485d-9ae5-5a20-85dc-f019728e1c60")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12547,8 +12945,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2924bbe2-9f29-511c-b483-7a6b349628c9")
-		(property "Reference" "#PWR027"
+		(uuid "f41c2189-4375-5278-ad84-dee258af9b2c")
+		(property "Reference" "#PWR029"
 			(at 43.18 250.19 0)
 			(effects
 				(font
@@ -12593,12 +12991,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "76908d74-32d3-5781-9055-af52413f4f98")
+			(uuid "8d428909-bff4-5a76-bf58-84f8f2ca3098")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR027")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -12613,7 +13011,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a5d721c9-6bc1-5e03-8db8-c14b8300ad2c")
+		(uuid "474df0ec-9d40-5382-b7b7-390ff1ba7f12")
 	)
 	(global_label "BOOT"
 		(shape passive)
@@ -12624,7 +13022,7 @@
 			)
 			(justify left)
 		)
-		(uuid "639ddba1-48ab-5a11-9b51-486841c2b0f6")
+		(uuid "fc5fd567-6495-538b-9b24-b95d7611eecd")
 	)
 	(wire
 		(pts
@@ -12635,7 +13033,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f7caddf1-d6c4-5a82-89b6-87cc1b24eae2")
+		(uuid "e672a464-b50a-5494-b2c5-cb2472be2039")
 	)
 	(global_label "U0TXD"
 		(shape passive)
@@ -12646,11 +13044,11 @@
 			)
 			(justify left)
 		)
-		(uuid "d7fdabcd-1ba9-58d4-bbe4-dc8b3e0d48d9")
+		(uuid "3d276886-9ec7-5393-9094-bc49dfbf3ba6")
 	)
 	(no_connect
 		(at 58.42 180.34)
-		(uuid "42f7485d-9ae5-5a20-85dc-f019728e1c60")
+		(uuid "e291d754-f021-51fa-bbfa-08c83f97874b")
 	)
 	(wire
 		(pts
@@ -12661,7 +13059,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8d428909-bff4-5a76-bf58-84f8f2ca3098")
+		(uuid "6213677e-f928-5536-b43d-1df28f1dd517")
 	)
 	(global_label "U0RXD"
 		(shape passive)
@@ -12672,39 +13070,39 @@
 			)
 			(justify left)
 		)
-		(uuid "474df0ec-9d40-5382-b7b7-390ff1ba7f12")
-	)
-	(no_connect
-		(at 58.42 185.42)
-		(uuid "fc5fd567-6495-538b-9b24-b95d7611eecd")
-	)
-	(no_connect
-		(at 58.42 187.96)
-		(uuid "e672a464-b50a-5494-b2c5-cb2472be2039")
-	)
-	(no_connect
-		(at 58.42 190.5)
-		(uuid "3d276886-9ec7-5393-9094-bc49dfbf3ba6")
-	)
-	(no_connect
-		(at 58.42 193.04)
-		(uuid "e291d754-f021-51fa-bbfa-08c83f97874b")
-	)
-	(no_connect
-		(at 58.42 195.58)
-		(uuid "6213677e-f928-5536-b43d-1df28f1dd517")
-	)
-	(no_connect
-		(at 58.42 198.12)
 		(uuid "f8d5d5d3-66bb-555c-b76e-c602999b09c3")
 	)
 	(no_connect
-		(at 58.42 200.66)
+		(at 58.42 185.42)
 		(uuid "841e01c7-010c-5eb9-9d9b-7135d563b2d7")
 	)
 	(no_connect
-		(at 58.42 203.2)
+		(at 58.42 187.96)
 		(uuid "84e6911b-8b9c-5d8d-bd2f-a118b443ea37")
+	)
+	(no_connect
+		(at 58.42 190.5)
+		(uuid "6f2692e4-e5a9-59e0-a4dc-12b938fed93b")
+	)
+	(no_connect
+		(at 58.42 193.04)
+		(uuid "358b7dd6-6000-5974-855f-cf8278e56672")
+	)
+	(no_connect
+		(at 58.42 195.58)
+		(uuid "3d463846-e7c7-5de9-b6ce-9751fc592ab4")
+	)
+	(no_connect
+		(at 58.42 198.12)
+		(uuid "6f580427-a073-5f49-8379-49dae926cd7e")
+	)
+	(no_connect
+		(at 58.42 200.66)
+		(uuid "918893b1-edb4-5c59-8579-4f855b9e5424")
+	)
+	(no_connect
+		(at 58.42 203.2)
+		(uuid "5f29b16e-8498-5288-87a4-7080e44e62e8")
 	)
 	(wire
 		(pts
@@ -12715,7 +13113,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6f2692e4-e5a9-59e0-a4dc-12b938fed93b")
+		(uuid "86a8f406-9c53-58f7-a3da-16ea383dc1b5")
 	)
 	(global_label "IN1"
 		(shape passive)
@@ -12726,7 +13124,7 @@
 			)
 			(justify left)
 		)
-		(uuid "358b7dd6-6000-5974-855f-cf8278e56672")
+		(uuid "0032830a-5ad4-5359-9744-6ba6101984c5")
 	)
 	(wire
 		(pts
@@ -12737,7 +13135,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3d463846-e7c7-5de9-b6ce-9751fc592ab4")
+		(uuid "f835801d-ccf9-5292-87a3-c5b19e2887e1")
 	)
 	(global_label "IN2"
 		(shape passive)
@@ -12748,7 +13146,7 @@
 			)
 			(justify left)
 		)
-		(uuid "6f580427-a073-5f49-8379-49dae926cd7e")
+		(uuid "c6d799d1-a26b-5ea8-94c9-f900e1e68ac5")
 	)
 	(wire
 		(pts
@@ -12759,7 +13157,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "918893b1-edb4-5c59-8579-4f855b9e5424")
+		(uuid "45ac89b5-d688-5b61-ba64-78853d7b754a")
 	)
 	(global_label "IN3"
 		(shape passive)
@@ -12770,7 +13168,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5f29b16e-8498-5288-87a4-7080e44e62e8")
+		(uuid "873f1ac0-5d4b-5d1a-b914-bd44ebf98960")
 	)
 	(wire
 		(pts
@@ -12781,7 +13179,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "86a8f406-9c53-58f7-a3da-16ea383dc1b5")
+		(uuid "f7768226-05bd-597c-95ae-5cc69c26d41d")
 	)
 	(global_label "IN4"
 		(shape passive)
@@ -12792,64 +13190,12 @@
 			)
 			(justify left)
 		)
-		(uuid "0032830a-5ad4-5359-9744-6ba6101984c5")
-	)
-	(no_connect
-		(at 58.42 215.9)
-		(uuid "f835801d-ccf9-5292-87a3-c5b19e2887e1")
-	)
-	(wire
-		(pts
-			(xy 58.42 218.44)
-			(xy 60.96 218.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6d799d1-a26b-5ea8-94c9-f900e1e68ac5")
-	)
-	(global_label "IO25"
-		(shape passive)
-		(at 60.96 218.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "45ac89b5-d688-5b61-ba64-78853d7b754a")
-	)
-	(wire
-		(pts
-			(xy 58.42 220.98)
-			(xy 60.96 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "873f1ac0-5d4b-5d1a-b914-bd44ebf98960")
-	)
-	(global_label "IO26"
-		(shape passive)
-		(at 60.96 220.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f7768226-05bd-597c-95ae-5cc69c26d41d")
-	)
-	(no_connect
-		(at 58.42 223.52)
 		(uuid "bfc6d860-58d6-52f0-b863-73c64651c3eb")
 	)
 	(wire
 		(pts
-			(xy 58.42 226.06)
-			(xy 60.96 226.06)
+			(xy 58.42 215.9)
+			(xy 60.96 215.9)
 		)
 		(stroke
 			(width 0)
@@ -12857,9 +13203,9 @@
 		)
 		(uuid "15a29d20-468f-5ab9-b77c-3a3e48657195")
 	)
-	(global_label "IO32"
+	(global_label "EN_DRV"
 		(shape passive)
-		(at 60.96 226.06 0)
+		(at 60.96 215.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12870,6 +13216,76 @@
 	)
 	(wire
 		(pts
+			(xy 58.42 218.44)
+			(xy 60.96 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97b121c6-a1e6-5e57-84a0-a062c475ceae")
+	)
+	(global_label "IO25"
+		(shape passive)
+		(at 60.96 218.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dee4b4b7-0ef2-5059-a769-d3f62451771b")
+	)
+	(wire
+		(pts
+			(xy 58.42 220.98)
+			(xy 60.96 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26f0fcaf-3202-591e-b76a-b55b2d252980")
+	)
+	(global_label "IO26"
+		(shape passive)
+		(at 60.96 220.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "16f3cc74-f663-5f5f-bc5a-06d2d301ebbe")
+	)
+	(no_connect
+		(at 58.42 223.52)
+		(uuid "d1f45a8d-a811-5615-882b-ebb110d5eb69")
+	)
+	(wire
+		(pts
+			(xy 58.42 226.06)
+			(xy 60.96 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "317c3e8f-3345-5e07-a5e5-438e9f6410eb")
+	)
+	(global_label "IO32"
+		(shape passive)
+		(at 60.96 226.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0a62f540-630c-5f52-85af-f414a7be1903")
+	)
+	(wire
+		(pts
 			(xy 58.42 228.6)
 			(xy 60.96 228.6)
 		)
@@ -12877,7 +13293,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "97b121c6-a1e6-5e57-84a0-a062c475ceae")
+		(uuid "f619c8a5-035c-576a-979b-08bd65c88d08")
 	)
 	(global_label "IO33"
 		(shape passive)
@@ -12888,15 +13304,15 @@
 			)
 			(justify left)
 		)
-		(uuid "dee4b4b7-0ef2-5059-a769-d3f62451771b")
+		(uuid "8e6eaa6a-3a5e-5107-857c-422c50136264")
 	)
 	(no_connect
 		(at 58.42 231.14)
-		(uuid "26f0fcaf-3202-591e-b76a-b55b2d252980")
+		(uuid "41e46c7f-8883-56a3-9273-7c4f2f3bb5b6")
 	)
 	(no_connect
 		(at 58.42 233.68)
-		(uuid "16f3cc74-f663-5f5f-bc5a-06d2d301ebbe")
+		(uuid "aa4d2d2e-ce66-5659-9ca7-6dc880156c15")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -12952,11 +13368,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 76.2 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "d1f45a8d-a811-5615-882b-ebb110d5eb69")
+			(uuid "64befb34-307b-5cb0-9ebe-0deadb9d239c")
 		)
 		(pin "2"
-			(uuid "317c3e8f-3345-5e07-a5e5-438e9f6410eb")
+			(uuid "4781b707-317d-5c62-82f7-24ecfd8727a7")
 		)
 		(instances
 			(project "wheel-controller"
@@ -12976,7 +13401,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0a62f540-630c-5f52-85af-f414a7be1903")
+		(uuid "8fa683b5-54dc-558c-9819-634e5a38b8f3")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -12986,8 +13411,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "52f24288-6d58-5fd3-89fd-9f1bf5705555")
-		(property "Reference" "#PWR028"
+		(uuid "a578db4e-85aa-5edf-b44a-78122a4ee026")
+		(property "Reference" "#PWR030"
 			(at 76.2 203.2 0)
 			(effects
 				(font
@@ -13032,12 +13457,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f619c8a5-035c-576a-979b-08bd65c88d08")
+			(uuid "95a23d64-98e3-5f78-b142-b43306f53a46")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR028")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -13052,7 +13477,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8e6eaa6a-3a5e-5107-857c-422c50136264")
+		(uuid "a62c7b22-e6c9-5e7f-881b-cfdb8279bd11")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13062,8 +13487,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f41c2189-4375-5278-ad84-dee258af9b2c")
-		(property "Reference" "#PWR029"
+		(uuid "0a267b22-eb38-5055-8089-ddf12ebe3887")
+		(property "Reference" "#PWR031"
 			(at 76.2 218.44 0)
 			(effects
 				(font
@@ -13108,12 +13533,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "41e46c7f-8883-56a3-9273-7c4f2f3bb5b6")
+			(uuid "4613312f-ab1b-583e-8cc6-970df53f20cb")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR029")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -13121,7 +13546,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 87.63 205.74 0)
+		(at 88.9 205.74 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13129,7 +13554,7 @@
 		(dnp no)
 		(uuid "85c380b6-a72f-5631-b242-7b369c52f26c")
 		(property "Reference" "C6"
-			(at 88.265 203.2 0)
+			(at 89.535 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13138,7 +13563,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 88.265 208.28 0)
+			(at 89.535 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13147,7 +13572,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 88.5952 209.55 0)
+			(at 89.8652 209.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13156,7 +13581,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 87.63 205.74 0)
+			(at 88.9 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13165,7 +13590,16 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 87.63 205.74 0)
+			(at 88.9 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 88.9 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13174,10 +13608,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "aa4d2d2e-ce66-5659-9ca7-6dc880156c15")
+			(uuid "9fc4efec-1057-5e5a-b448-ae7cade6dfba")
 		)
 		(pin "2"
-			(uuid "64befb34-307b-5cb0-9ebe-0deadb9d239c")
+			(uuid "c5d39e57-ddca-5aab-a9ab-3c206cef6454")
 		)
 		(instances
 			(project "wheel-controller"
@@ -13190,237 +13624,18 @@
 	)
 	(wire
 		(pts
-			(xy 87.63 201.93)
-			(xy 87.63 199.39)
+			(xy 88.9 201.93)
+			(xy 88.9 199.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4781b707-317d-5c62-82f7-24ecfd8727a7")
+		(uuid "55081e52-8191-5dc1-9497-4a63be67a3aa")
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 87.63 199.39 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a578db4e-85aa-5edf-b44a-78122a4ee026")
-		(property "Reference" "#PWR030"
-			(at 87.63 203.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 87.63 195.834 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 87.63 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 87.63 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8fa683b5-54dc-558c-9819-634e5a38b8f3")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR030")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 87.63 209.55)
-			(xy 87.63 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "95a23d64-98e3-5f78-b142-b43306f53a46")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 87.63 212.09 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0a267b22-eb38-5055-8089-ddf12ebe3887")
-		(property "Reference" "#PWR031"
-			(at 87.63 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 87.63 215.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 87.63 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 87.63 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a62c7b22-e6c9-5e7f-881b-cfdb8279bd11")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 101.6 205.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "cd4d2975-3cae-5eeb-8453-2cd1099b2c1c")
-		(property "Reference" "R7"
-			(at 103.632 205.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 101.6 205.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 99.822 205.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 101.6 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 101.6 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4613312f-ab1b-583e-8cc6-970df53f20cb")
-		)
-		(pin "2"
-			(uuid "9fc4efec-1057-5e5a-b448-ae7cade6dfba")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "R7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 101.6 201.93)
-			(xy 101.6 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5d39e57-ddca-5aab-a9ab-3c206cef6454")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 101.6 199.39 0)
+		(at 88.9 199.39 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13428,7 +13643,7 @@
 		(dnp no)
 		(uuid "7adf3785-ed2d-5c8a-aea4-035df757172e")
 		(property "Reference" "#PWR032"
-			(at 101.6 203.2 0)
+			(at 88.9 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13437,7 +13652,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 101.6 195.834 0)
+			(at 88.9 195.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13445,7 +13660,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 101.6 199.39 0)
+			(at 88.9 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13454,7 +13669,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 101.6 199.39 0)
+			(at 88.9 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13463,7 +13678,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 101.6 199.39 0)
+			(at 88.9 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13472,7 +13687,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "55081e52-8191-5dc1-9497-4a63be67a3aa")
+			(uuid "ba427ce2-f56f-513e-957a-482414cd111a")
 		)
 		(instances
 			(project "wheel-controller"
@@ -13485,55 +13700,26 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 209.55)
-			(xy 101.6 212.09)
+			(xy 88.9 209.55)
+			(xy 88.9 212.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ba427ce2-f56f-513e-957a-482414cd111a")
-	)
-	(global_label "EN"
-		(shape passive)
-		(at 101.6 212.09 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
 		(uuid "d26a8297-912e-5258-a252-b87d02070138")
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 113.03 205.74 0)
+		(lib_id "power:GND")
+		(at 88.9 212.09 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "359e3ba0-ebe0-58b9-b0ca-cf42360c4065")
-		(property "Reference" "C7"
-			(at 113.665 203.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1uF"
-			(at 113.665 208.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 113.9952 209.55 0)
+		(uuid "d6c31c56-1b0d-5b4d-a9bf-a6778c7073b0")
+		(property "Reference" "#PWR033"
+			(at 88.9 218.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13541,8 +13727,16 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
-			(at 113.03 205.74 0)
+		(property "Value" "GND"
+			(at 88.9 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 212.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13550,8 +13744,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 113.03 205.74 0)
+		(property "Datasheet" ""
+			(at 88.9 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 88.9 212.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13561,107 +13764,6 @@
 		)
 		(pin "1"
 			(uuid "eae500ea-94de-5f80-a94a-4c5b95536407")
-		)
-		(pin "2"
-			(uuid "a3dc9789-d82a-54cf-8bea-deee0e6ffad0")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "C7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 113.03 201.93)
-			(xy 113.03 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f38d63bb-353f-554e-841b-76223f6fd5d3")
-	)
-	(global_label "EN"
-		(shape passive)
-		(at 113.03 199.39 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d2cbb5bf-acd8-5179-ac33-1e6cfb04f2cc")
-	)
-	(wire
-		(pts
-			(xy 113.03 209.55)
-			(xy 113.03 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e967169d-1deb-58e0-84e2-ff1fce633ac4")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 113.03 212.09 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d6c31c56-1b0d-5b4d-a9bf-a6778c7073b0")
-		(property "Reference" "#PWR033"
-			(at 113.03 218.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 113.03 215.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 113.03 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 113.03 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 113.03 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5692fbf8-d745-503c-9a00-4b93803c7d52")
 		)
 		(instances
 			(project "wheel-controller"
@@ -13674,15 +13776,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 124.46 205.74 0)
+		(at 102.87 205.74 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a68374c5-058b-5e23-a6d3-894ac1b457c5")
-		(property "Reference" "R8"
-			(at 126.492 205.74 90)
+		(uuid "cd4d2975-3cae-5eeb-8453-2cd1099b2c1c")
+		(property "Reference" "R7"
+			(at 104.902 205.74 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13690,7 +13792,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 124.46 205.74 90)
+			(at 102.87 205.74 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13698,7 +13800,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 122.682 205.74 90)
+			(at 101.092 205.74 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13707,7 +13809,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 124.46 205.74 0)
+			(at 102.87 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13716,7 +13818,16 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 124.46 205.74 0)
+			(at 102.87 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 102.87 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13725,15 +13836,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "3a475cca-1a21-59d0-8681-45e295bccf85")
+			(uuid "a3dc9789-d82a-54cf-8bea-deee0e6ffad0")
 		)
 		(pin "2"
-			(uuid "e1c28418-7bc4-5d07-81a9-91928ffff0b3")
+			(uuid "f38d63bb-353f-554e-841b-76223f6fd5d3")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "R8")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -13741,18 +13852,18 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 201.93)
-			(xy 124.46 199.39)
+			(xy 102.87 201.93)
+			(xy 102.87 199.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "275539b7-f775-50b9-83a2-65bc155b7f7a")
+		(uuid "d2cbb5bf-acd8-5179-ac33-1e6cfb04f2cc")
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 124.46 199.39 0)
+		(at 102.87 199.39 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13760,7 +13871,7 @@
 		(dnp no)
 		(uuid "84ff95f1-670b-5889-aee7-fc5acb123d24")
 		(property "Reference" "#PWR034"
-			(at 124.46 203.2 0)
+			(at 102.87 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13769,7 +13880,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 124.46 195.834 0)
+			(at 102.87 195.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13777,7 +13888,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 199.39 0)
+			(at 102.87 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13786,7 +13897,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 199.39 0)
+			(at 102.87 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13795,7 +13906,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 124.46 199.39 0)
+			(at 102.87 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13804,7 +13915,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "38148e61-1a7f-5075-aeb6-c941787b508d")
+			(uuid "e967169d-1deb-58e0-84e2-ff1fce633ac4")
 		)
 		(instances
 			(project "wheel-controller"
@@ -13817,37 +13928,37 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 209.55)
-			(xy 124.46 212.09)
+			(xy 102.87 209.55)
+			(xy 102.87 212.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "02e74e80-a458-570d-812c-523f03cd723f")
+		(uuid "5692fbf8-d745-503c-9a00-4b93803c7d52")
 	)
-	(global_label "BOOT"
+	(global_label "EN"
 		(shape passive)
-		(at 124.46 212.09 270)
+		(at 102.87 212.09 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "11e22e22-b548-5ed3-85ce-9d97468b1f19")
+		(uuid "3a475cca-1a21-59d0-8681-45e295bccf85")
 	)
 	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 148.59 205.74 0)
+		(lib_id "Device:C")
+		(at 114.3 205.74 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b6271af2-3689-5b7b-b5ff-ada917dc5475")
-		(property "Reference" "SW1"
-			(at 149.86 203.2 0)
+		(uuid "359e3ba0-ebe0-58b9-b0ca-cf42360c4065")
+		(property "Reference" "C7"
+			(at 114.935 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13855,16 +13966,17 @@
 				(justify left)
 			)
 		)
-		(property "Value" "RESET"
-			(at 148.59 207.264 0)
+		(property "Value" "1uF"
+			(at 114.935 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92"
-			(at 148.59 200.66 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 115.2652 209.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13873,7 +13985,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 148.59 200.66 0)
+			(at 114.3 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13881,8 +13993,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
-			(at 148.59 205.74 0)
+		(property "Description" "Unpolarized capacitor"
+			(at 114.3 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13890,8 +14002,109 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "PTS645SM43SMTR92"
-			(at 148.59 205.74 0)
+		(property "MPN" "CL10A105KA8NNNC"
+			(at 114.3 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e1c28418-7bc4-5d07-81a9-91928ffff0b3")
+		)
+		(pin "2"
+			(uuid "275539b7-f775-50b9-83a2-65bc155b7f7a")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 114.3 201.93)
+			(xy 114.3 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38148e61-1a7f-5075-aeb6-c941787b508d")
+	)
+	(global_label "EN"
+		(shape passive)
+		(at 114.3 199.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "02e74e80-a458-570d-812c-523f03cd723f")
+	)
+	(wire
+		(pts
+			(xy 114.3 209.55)
+			(xy 114.3 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11e22e22-b548-5ed3-85ce-9d97468b1f19")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 114.3 212.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b5ea435c-759c-5dc1-8d4c-ca88e8240fb0")
+		(property "Reference" "#PWR035"
+			(at 114.3 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 114.3 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 114.3 212.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13902,734 +14115,6 @@
 		(pin "1"
 			(uuid "e5aab7ed-ca2d-5924-9352-9f9da0a20da8")
 		)
-		(pin "2"
-			(uuid "06777d6e-0656-5115-9ab3-495fd0c5619d")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "SW1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 143.51 205.74)
-			(xy 140.97 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e148fd24-9e37-5c5b-af37-7e6390cdaf23")
-	)
-	(global_label "EN"
-		(shape passive)
-		(at 140.97 205.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ace36d2b-2cde-57b0-96b3-402d9092e2d3")
-	)
-	(wire
-		(pts
-			(xy 153.67 205.74)
-			(xy 156.21 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a753ebb0-5ed2-5a23-add2-095d6ed78ab6")
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 156.21 205.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6f3ac99f-3e97-594e-afc5-367529cf3bb0")
-	)
-	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 184.15 205.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "257c93a6-2f0d-5b2f-866d-6de7a5f46de5")
-		(property "Reference" "SW2"
-			(at 185.42 203.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "BOOT"
-			(at 184.15 207.264 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92"
-			(at 184.15 200.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 184.15 200.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Push button switch, generic, two pins"
-			(at 184.15 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "PTS645SM43SMTR92"
-			(at 184.15 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "75076527-ad37-5845-be17-5d72cb9b0fbb")
-		)
-		(pin "2"
-			(uuid "c860199f-ef3f-5fbf-bc0b-75cdabcfbaf9")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 179.07 205.74)
-			(xy 176.53 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82434f0b-6f36-5c25-a7a7-48db405590f6")
-	)
-	(global_label "BOOT"
-		(shape passive)
-		(at 176.53 205.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e620ee70-bfb7-5848-9fef-3359163c02f4")
-	)
-	(wire
-		(pts
-			(xy 189.23 205.74)
-			(xy 191.77 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d60e8a6-d9af-59c5-b39a-886b3a17cf12")
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 191.77 205.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e6579907-9894-5551-9336-05e3939d0453")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x06")
-		(at 218.44 205.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "9fcecb5f-904d-53fa-a3be-8f5483a30665")
-		(property "Reference" "J6"
-			(at 218.44 198.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Expansion"
-			(at 218.44 215.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
-			(at 218.44 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 218.44 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 218.44 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "231eebc9-8013-5ba5-96cd-ab1b8c6c97d1")
-		)
-		(pin "2"
-			(uuid "d9b647e4-edaf-551e-97a3-1bae6a088bb6")
-		)
-		(pin "3"
-			(uuid "5c2961c5-b77a-53d6-a763-3d9454fc48e7")
-		)
-		(pin "4"
-			(uuid "26e04eea-5def-5e0a-8460-de6615f5a01f")
-		)
-		(pin "5"
-			(uuid "6006b1f7-141a-5ba4-a813-6694d623e18f")
-		)
-		(pin "6"
-			(uuid "5919739e-e563-5d34-a11f-3530e1e3125a")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 213.36 200.66)
-			(xy 210.82 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4b5be20-4710-5e21-846a-d3685e7d1425")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 210.82 200.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "109013f9-07df-5fe9-bc28-2d49618eed2b")
-	)
-	(wire
-		(pts
-			(xy 213.36 203.2)
-			(xy 210.82 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb1e88ff-966c-5c6d-ab73-c125594f659d")
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 210.82 203.2 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "85423402-603c-54c0-8a9e-23d0bc8ac377")
-	)
-	(wire
-		(pts
-			(xy 213.36 205.74)
-			(xy 210.82 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84dbd280-3f93-5284-bc75-15db7c7b55e0")
-	)
-	(global_label "IO25"
-		(shape passive)
-		(at 210.82 205.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2e4520ec-c573-5f38-a24e-1903fdf6b080")
-	)
-	(wire
-		(pts
-			(xy 213.36 208.28)
-			(xy 210.82 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5984af51-f31f-5cb8-807d-14b6d9023a95")
-	)
-	(global_label "IO26"
-		(shape passive)
-		(at 210.82 208.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bca23c76-bd94-567f-8fd4-8c8ed6ece04c")
-	)
-	(wire
-		(pts
-			(xy 213.36 210.82)
-			(xy 210.82 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d0e4875-c7bf-5e4a-8c53-bf01b878c0e7")
-	)
-	(global_label "IO32"
-		(shape passive)
-		(at 210.82 210.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d3346d4f-9319-5ff0-ae62-9f54bf8f6f61")
-	)
-	(wire
-		(pts
-			(xy 213.36 213.36)
-			(xy 210.82 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "49565210-277c-5b7a-bc3c-e6e3c897f6ac")
-	)
-	(global_label "IO33"
-		(shape passive)
-		(at 210.82 213.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b8c65c8e-5d32-535f-bfe0-7531f8bb6965")
-	)
-	(text "L298N motor driver"
-		(exclude_from_sim no)
-		(at 241.3 156.21 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "4853a70c-f794-586c-9e0e-7b12def50098")
-	)
-	(rectangle
-		(start 241.3 158.75)
-		(end 439.42 228.6)
-		(stroke
-			(width 0.2)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "0cad9127-569b-5ac0-909d-b2cfceb98f57")
-	)
-	(symbol
-		(lib_id "Driver_Motor:L298N")
-		(at 270.51 199.39 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "ebefe6d3-b336-5ce4-bea9-98e11da4901f")
-		(property "Reference" "U6"
-			(at 260.35 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "L298N"
-			(at 283.21 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-220-15_P2.54x5.08mm_StaggerOdd_Lead4.58mm_Vertical"
-			(at 271.78 215.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.st.com/st-web-ui/static/active/en/resource/technical/document/datasheet/CD00000240.pdf"
-			(at 274.32 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Dual full bridge motor driver, up to 46V, 4A, Multiwatt15-V"
-			(at 270.51 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "L298N"
-			(at 270.51 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "5"
-			(uuid "2719441c-9d0f-5573-a378-747659abe64f")
-		)
-		(pin "7"
-			(uuid "9067ee4f-9f0f-5c59-8f3b-3299c490acac")
-		)
-		(pin "6"
-			(uuid "3ff2cb41-9a36-5f9a-891b-4e8cf92797cb")
-		)
-		(pin "10"
-			(uuid "d8b443a3-855e-5f05-a260-7ca54794b48a")
-		)
-		(pin "12"
-			(uuid "ef028ef2-9b7d-5629-b1b8-2a5e3e5bf560")
-		)
-		(pin "11"
-			(uuid "c124f058-4937-5258-be66-3309ef7fcecf")
-		)
-		(pin "1"
-			(uuid "4c69d2a3-5109-550b-b97e-7101bd4f44f7")
-		)
-		(pin "15"
-			(uuid "7ff3d4ae-65f9-5cab-b0d2-40c4b611723a")
-		)
-		(pin "9"
-			(uuid "31f8306c-efdf-5cb3-af02-e5f0b7ab2d33")
-		)
-		(pin "8"
-			(uuid "832df616-d333-547c-baa0-1f91bcf19f75")
-		)
-		(pin "4"
-			(uuid "37ab2e3b-252c-5532-8449-8770ddfedb0f")
-		)
-		(pin "2"
-			(uuid "a69e98b1-0065-5f29-9324-c9a6b209b159")
-		)
-		(pin "3"
-			(uuid "83a129d4-dc8c-5845-910c-1746c1b61a49")
-		)
-		(pin "13"
-			(uuid "ac6eb84d-a82d-5d96-9c77-6824446e96e1")
-		)
-		(pin "14"
-			(uuid "788cc2b0-d00c-538a-b2ce-2c78b9572ab8")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "U6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 255.27 186.69)
-			(xy 252.73 186.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54b671c5-f432-5b7e-b563-05d37b253953")
-	)
-	(global_label "IN1"
-		(shape passive)
-		(at 252.73 186.69 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "96ffebeb-b533-5cc4-b4c2-23b50a1a8ceb")
-	)
-	(wire
-		(pts
-			(xy 255.27 189.23)
-			(xy 252.73 189.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bea69b96-509f-53bb-b84f-8ed4389ec152")
-	)
-	(global_label "IN2"
-		(shape passive)
-		(at 252.73 189.23 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d7e5a870-5b6b-50e5-9de4-106d8318775f")
-	)
-	(wire
-		(pts
-			(xy 255.27 191.77)
-			(xy 252.73 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f5fd047c-028b-5fcf-957e-7ff72b994578")
-	)
-	(global_label "ENA"
-		(shape passive)
-		(at 252.73 191.77 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "816d8754-73ee-5d6f-8fc1-b4e6e07972e8")
-	)
-	(wire
-		(pts
-			(xy 255.27 196.85)
-			(xy 252.73 196.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50127b92-11b7-5782-90a0-325d1a7db471")
-	)
-	(global_label "IN3"
-		(shape passive)
-		(at 252.73 196.85 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d6e6ae17-7823-534c-a423-ce8d036fd42f")
-	)
-	(wire
-		(pts
-			(xy 255.27 199.39)
-			(xy 252.73 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38ace0ba-61ef-54b5-bca2-47b1c35d106b")
-	)
-	(global_label "IN4"
-		(shape passive)
-		(at 252.73 199.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "55cfe24c-e331-5f46-9cef-aecedda47908")
-	)
-	(wire
-		(pts
-			(xy 255.27 201.93)
-			(xy 252.73 201.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62e549ac-1c45-5916-bb01-94e9f7a6aa15")
-	)
-	(global_label "ENB"
-		(shape passive)
-		(at 252.73 201.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8daed3cd-729c-58a5-8b6c-160427663410")
-	)
-	(wire
-		(pts
-			(xy 262.89 217.17)
-			(xy 262.89 219.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "80d3011d-e485-544a-9e8d-1f742a989d3c")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 262.89 219.71 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b5ea435c-759c-5dc1-8d4c-ca88e8240fb0")
-		(property "Reference" "#PWR035"
-			(at 262.89 226.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 262.89 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 262.89 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 262.89 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 262.89 219.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "437d5630-29a7-5419-99c0-ea71d8eea581")
-		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
@@ -14639,28 +14124,33 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 265.43 217.17)
-			(xy 265.43 219.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b60acab-3f13-5775-ad8c-7a7b497228df")
-	)
 	(symbol
-		(lib_id "power:GND")
-		(at 265.43 219.71 0)
+		(lib_id "Device:R")
+		(at 125.73 205.74 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e4e9ef68-9897-5c4b-ba45-254c742d3433")
-		(property "Reference" "#PWR036"
-			(at 265.43 226.06 0)
+		(uuid "a68374c5-058b-5e23-a6d3-894ac1b457c5")
+		(property "Reference" "R8"
+			(at 127.762 205.74 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 125.73 205.74 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 123.952 205.74 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14668,16 +14158,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
-			(at 265.43 223.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 265.43 219.71 0)
+		(property "Datasheet" "~"
+			(at 125.73 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14685,8 +14167,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 265.43 219.71 0)
+		(property "Description" "Resistor"
+			(at 125.73 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14694,8 +14176,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 265.43 219.71 0)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 125.73 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14704,7 +14186,86 @@
 			)
 		)
 		(pin "1"
-			(uuid "27925391-c754-5eea-9e5f-5d11ed8cbf77")
+			(uuid "06777d6e-0656-5115-9ab3-495fd0c5619d")
+		)
+		(pin "2"
+			(uuid "e148fd24-9e37-5c5b-af37-7e6390cdaf23")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 125.73 201.93)
+			(xy 125.73 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ace36d2b-2cde-57b0-96b3-402d9092e2d3")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 125.73 199.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e4e9ef68-9897-5c4b-ba45-254c742d3433")
+		(property "Reference" "#PWR036"
+			(at 125.73 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 125.73 195.834 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 125.73 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 125.73 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 125.73 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a753ebb0-5ed2-5a23-add2-095d6ed78ab6")
 		)
 		(instances
 			(project "wheel-controller"
@@ -14717,25 +14278,827 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 181.61)
-			(xy 270.51 179.07)
+			(xy 125.73 209.55)
+			(xy 125.73 212.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0de0c4eb-bf31-5e5b-abb6-45e0c3345380")
+		(uuid "6f3ac99f-3e97-594e-afc5-367529cf3bb0")
 	)
-	(global_label "+5V_BUCK"
+	(global_label "BOOT"
 		(shape passive)
-		(at 270.51 179.07 90)
+		(at 125.73 212.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "75076527-ad37-5845-be17-5d72cb9b0fbb")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 149.86 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b6271af2-3689-5b7b-b5ff-ada917dc5475")
+		(property "Reference" "SW1"
+			(at 151.13 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RESET"
+			(at 149.86 207.264 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92"
+			(at 149.86 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 149.86 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 149.86 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "PTS645SM43SMTR92"
+			(at 149.86 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c860199f-ef3f-5fbf-bc0b-75cdabcfbaf9")
+		)
+		(pin "2"
+			(uuid "82434f0b-6f36-5c25-a7a7-48db405590f6")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 144.78 205.74)
+			(xy 142.24 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e620ee70-bfb7-5848-9fef-3359163c02f4")
+	)
+	(global_label "EN"
+		(shape passive)
+		(at 142.24 205.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3d60e8a6-d9af-59c5-b39a-886b3a17cf12")
+	)
+	(wire
+		(pts
+			(xy 154.94 205.74)
+			(xy 157.48 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6579907-9894-5551-9336-05e3939d0453")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 157.48 205.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
+		(uuid "231eebc9-8013-5ba5-96cd-ab1b8c6c97d1")
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 185.42 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "257c93a6-2f0d-5b2f-866d-6de7a5f46de5")
+		(property "Reference" "SW2"
+			(at 186.69 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BOOT"
+			(at 185.42 207.264 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92"
+			(at 185.42 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 185.42 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 185.42 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "PTS645SM43SMTR92"
+			(at 185.42 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d9b647e4-edaf-551e-97a3-1bae6a088bb6")
+		)
+		(pin "2"
+			(uuid "5c2961c5-b77a-53d6-a763-3d9454fc48e7")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 180.34 205.74)
+			(xy 177.8 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26e04eea-5def-5e0a-8460-de6615f5a01f")
+	)
+	(global_label "BOOT"
+		(shape passive)
+		(at 177.8 205.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6006b1f7-141a-5ba4-a813-6694d623e18f")
+	)
+	(wire
+		(pts
+			(xy 190.5 205.74)
+			(xy 193.04 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5919739e-e563-5d34-a11f-3530e1e3125a")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 193.04 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b4b5be20-4710-5e21-846a-d3685e7d1425")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x06")
+		(at 219.71 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9fcecb5f-904d-53fa-a3be-8f5483a30665")
+		(property "Reference" "J6"
+			(at 219.71 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Expansion"
+			(at 219.71 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+			(at 219.71 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 219.71 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 219.71 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "109013f9-07df-5fe9-bc28-2d49618eed2b")
+		)
+		(pin "2"
+			(uuid "eb1e88ff-966c-5c6d-ab73-c125594f659d")
+		)
+		(pin "3"
+			(uuid "85423402-603c-54c0-8a9e-23d0bc8ac377")
+		)
+		(pin "4"
+			(uuid "84dbd280-3f93-5284-bc75-15db7c7b55e0")
+		)
+		(pin "5"
+			(uuid "2e4520ec-c573-5f38-a24e-1903fdf6b080")
+		)
+		(pin "6"
+			(uuid "5984af51-f31f-5cb8-807d-14b6d9023a95")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 214.63 200.66)
+			(xy 212.09 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bca23c76-bd94-567f-8fd4-8c8ed6ece04c")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 212.09 200.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6d0e4875-c7bf-5e4a-8c53-bf01b878c0e7")
+	)
+	(wire
+		(pts
+			(xy 214.63 203.2)
+			(xy 212.09 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3346d4f-9319-5ff0-ae62-9f54bf8f6f61")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 212.09 203.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "49565210-277c-5b7a-bc3c-e6e3c897f6ac")
+	)
+	(wire
+		(pts
+			(xy 214.63 205.74)
+			(xy 212.09 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8c65c8e-5d32-535f-bfe0-7531f8bb6965")
+	)
+	(global_label "IO25"
+		(shape passive)
+		(at 212.09 205.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4853a70c-f794-586c-9e0e-7b12def50098")
+	)
+	(wire
+		(pts
+			(xy 214.63 208.28)
+			(xy 212.09 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0cad9127-569b-5ac0-909d-b2cfceb98f57")
+	)
+	(global_label "IO26"
+		(shape passive)
+		(at 212.09 208.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2719441c-9d0f-5573-a378-747659abe64f")
+	)
+	(wire
+		(pts
+			(xy 214.63 210.82)
+			(xy 212.09 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9067ee4f-9f0f-5c59-8f3b-3299c490acac")
+	)
+	(global_label "IO32"
+		(shape passive)
+		(at 212.09 210.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3ff2cb41-9a36-5f9a-891b-4e8cf92797cb")
+	)
+	(wire
+		(pts
+			(xy 214.63 213.36)
+			(xy 212.09 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8b443a3-855e-5f05-a260-7ca54794b48a")
+	)
+	(global_label "IO33"
+		(shape passive)
+		(at 212.09 213.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ef028ef2-9b7d-5629-b1b8-2a5e3e5bf560")
+	)
+	(text "L298N motor driver"
+		(exclude_from_sim no)
+		(at 242.57 156.21 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "c124f058-4937-5258-be66-3309ef7fcecf")
+	)
+	(rectangle
+		(start 242.57 158.75)
+		(end 337.82 228.6)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "4c69d2a3-5109-550b-b97e-7101bd4f44f7")
+	)
+	(symbol
+		(lib_id "Driver_Motor:L298N")
+		(at 275.59 199.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ebefe6d3-b336-5ce4-bea9-98e11da4901f")
+		(property "Reference" "U6"
+			(at 265.43 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "L298N"
+			(at 288.29 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-15_P2.54x5.08mm_StaggerOdd_Lead4.58mm_Vertical"
+			(at 276.86 215.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.st.com/st-web-ui/static/active/en/resource/technical/document/datasheet/CD00000240.pdf"
+			(at 279.4 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Dual full bridge motor driver, up to 46V, 4A, Multiwatt15-V"
+			(at 275.59 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "L298N"
+			(at 275.59 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "5"
+			(uuid "7ff3d4ae-65f9-5cab-b0d2-40c4b611723a")
+		)
+		(pin "7"
+			(uuid "31f8306c-efdf-5cb3-af02-e5f0b7ab2d33")
+		)
+		(pin "6"
+			(uuid "832df616-d333-547c-baa0-1f91bcf19f75")
+		)
+		(pin "10"
+			(uuid "37ab2e3b-252c-5532-8449-8770ddfedb0f")
+		)
+		(pin "12"
+			(uuid "a69e98b1-0065-5f29-9324-c9a6b209b159")
+		)
+		(pin "11"
+			(uuid "83a129d4-dc8c-5845-910c-1746c1b61a49")
+		)
+		(pin "1"
+			(uuid "ac6eb84d-a82d-5d96-9c77-6824446e96e1")
+		)
+		(pin "15"
+			(uuid "788cc2b0-d00c-538a-b2ce-2c78b9572ab8")
+		)
+		(pin "9"
+			(uuid "54b671c5-f432-5b7e-b563-05d37b253953")
+		)
+		(pin "8"
+			(uuid "96ffebeb-b533-5cc4-b4c2-23b50a1a8ceb")
+		)
+		(pin "4"
+			(uuid "bea69b96-509f-53bb-b84f-8ed4389ec152")
+		)
+		(pin "2"
+			(uuid "d7e5a870-5b6b-50e5-9de4-106d8318775f")
+		)
+		(pin "3"
+			(uuid "f5fd047c-028b-5fcf-957e-7ff72b994578")
+		)
+		(pin "13"
+			(uuid "816d8754-73ee-5d6f-8fc1-b4e6e07972e8")
+		)
+		(pin "14"
+			(uuid "50127b92-11b7-5782-90a0-325d1a7db471")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 260.35 186.69)
+			(xy 257.81 186.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d6e6ae17-7823-534c-a423-ce8d036fd42f")
+	)
+	(global_label "IN1"
+		(shape passive)
+		(at 257.81 186.69 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "38ace0ba-61ef-54b5-bca2-47b1c35d106b")
+	)
+	(wire
+		(pts
+			(xy 260.35 189.23)
+			(xy 257.81 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55cfe24c-e331-5f46-9cef-aecedda47908")
+	)
+	(global_label "IN2"
+		(shape passive)
+		(at 257.81 189.23 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "62e549ac-1c45-5916-bb01-94e9f7a6aa15")
+	)
+	(wire
+		(pts
+			(xy 260.35 191.77)
+			(xy 257.81 191.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8daed3cd-729c-58a5-8b6c-160427663410")
+	)
+	(global_label "MOT_EN"
+		(shape passive)
+		(at 257.81 191.77 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "80d3011d-e485-544a-9e8d-1f742a989d3c")
+	)
+	(wire
+		(pts
+			(xy 260.35 196.85)
+			(xy 257.81 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "437d5630-29a7-5419-99c0-ea71d8eea581")
+	)
+	(global_label "IN3"
+		(shape passive)
+		(at 257.81 196.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9b60acab-3f13-5775-ad8c-7a7b497228df")
+	)
+	(wire
+		(pts
+			(xy 260.35 199.39)
+			(xy 257.81 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27925391-c754-5eea-9e5f-5d11ed8cbf77")
+	)
+	(global_label "IN4"
+		(shape passive)
+		(at 257.81 199.39 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0de0c4eb-bf31-5e5b-abb6-45e0c3345380")
+	)
+	(wire
+		(pts
+			(xy 260.35 201.93)
+			(xy 257.81 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "939fe3f5-ff74-5f44-9a50-e5ec271408c3")
+	)
+	(global_label "MOT_EN"
+		(shape passive)
+		(at 257.81 201.93 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2d7c7c4f-be1c-5b1d-8bd7-99db0a312fe2")
+	)
+	(wire
+		(pts
+			(xy 267.97 217.17)
+			(xy 267.97 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "490b430f-b9fd-511f-9beb-a1c1a364f184")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 267.97 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5e38b690-f592-5369-90a1-4675659ec249")
+		(property "Reference" "#PWR037"
+			(at 267.97 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 267.97 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 267.97 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 267.97 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 267.97 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7aece4eb-e55d-5fa8-942a-fd1d40dd0337")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR037")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -14746,7 +15109,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2d7c7c4f-be1c-5b1d-8bd7-99db0a312fe2")
+		(uuid "f56b1d0b-acb9-51d5-96f5-b75f3e3ab49f")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14756,8 +15119,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5e38b690-f592-5369-90a1-4675659ec249")
-		(property "Reference" "#PWR037"
+		(uuid "40ade512-0800-5dac-b3fc-74eff6a0f1e2")
+		(property "Reference" "#PWR038"
 			(at 270.51 226.06 0)
 			(effects
 				(font
@@ -14802,12 +15165,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "490b430f-b9fd-511f-9beb-a1c1a364f184")
+			(uuid "ad22d687-d4b4-5afa-bdfd-27fbd3d4aefe")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR037")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -14815,143 +15178,48 @@
 	)
 	(wire
 		(pts
-			(xy 273.05 181.61)
-			(xy 273.05 179.07)
+			(xy 275.59 181.61)
+			(xy 275.59 179.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
-		)
-		(uuid "7aece4eb-e55d-5fa8-942a-fd1d40dd0337")
-	)
-	(global_label "VM"
-		(shape passive)
-		(at 273.05 179.07 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f56b1d0b-acb9-51d5-96f5-b75f3e3ab49f")
-	)
-	(wire
-		(pts
-			(xy 285.75 194.31)
-			(xy 288.29 194.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ad22d687-d4b4-5afa-bdfd-27fbd3d4aefe")
-	)
-	(global_label "OUT1"
-		(shape passive)
-		(at 288.29 194.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
 		)
 		(uuid "e546b1cc-4611-5ca1-b9d1-6dfa5f9ff8bf")
 	)
-	(wire
-		(pts
-			(xy 285.75 196.85)
-			(xy 288.29 196.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
+	(global_label "+5V_BUCK"
+		(shape passive)
+		(at 275.59 179.07 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
 		)
 		(uuid "5416457a-f6f8-54e6-b230-177724b19acd")
 	)
-	(global_label "OUT2"
-		(shape passive)
-		(at 288.29 196.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
+	(wire
+		(pts
+			(xy 275.59 217.17)
+			(xy 275.59 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
 		)
 		(uuid "5c0a9698-6f3a-546f-9aa7-b88449d34b4d")
 	)
-	(wire
-		(pts
-			(xy 285.75 201.93)
-			(xy 288.29 201.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "525be032-214a-5445-867d-ba67a0a5c371")
-	)
-	(global_label "OUT3"
-		(shape passive)
-		(at 288.29 201.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b26eb12d-6da4-50a6-8421-d98598d45ede")
-	)
-	(wire
-		(pts
-			(xy 285.75 204.47)
-			(xy 288.29 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "95f46b76-1cd7-5f66-9b3d-61d4dca5f889")
-	)
-	(global_label "OUT4"
-		(shape passive)
-		(at 288.29 204.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7cc498f7-917e-5cfb-99f5-e9721c6c2196")
-	)
 	(symbol
-		(lib_id "Device:C")
-		(at 302.26 199.39 0)
+		(lib_id "power:GND")
+		(at 275.59 219.71 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9e2cb159-6aed-5305-bd6c-a69ee8c5909f")
-		(property "Reference" "C8"
-			(at 302.895 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF 50V"
-			(at 302.895 201.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 303.2252 203.2 0)
+		(uuid "8243653d-ebd2-5eb2-93e7-328aa3d49a11")
+		(property "Reference" "#PWR039"
+			(at 275.59 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14959,8 +15227,16 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
-			(at 302.26 199.39 0)
+		(property "Value" "GND"
+			(at 275.59 223.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 275.59 219.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14968,8 +15244,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 302.26 199.39 0)
+		(property "Datasheet" ""
+			(at 275.59 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 275.59 219.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14978,10 +15263,195 @@
 			)
 		)
 		(pin "1"
-			(uuid "bdef1d7d-7f55-5652-a874-13fc7036ed26")
+			(uuid "525be032-214a-5445-867d-ba67a0a5c371")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR039")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 278.13 181.61)
+			(xy 278.13 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b26eb12d-6da4-50a6-8421-d98598d45ede")
+	)
+	(global_label "VM"
+		(shape passive)
+		(at 278.13 179.07 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "95f46b76-1cd7-5f66-9b3d-61d4dca5f889")
+	)
+	(wire
+		(pts
+			(xy 290.83 194.31)
+			(xy 293.37 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cc498f7-917e-5cfb-99f5-e9721c6c2196")
+	)
+	(global_label "OUT1"
+		(shape passive)
+		(at 293.37 194.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bdef1d7d-7f55-5652-a874-13fc7036ed26")
+	)
+	(wire
+		(pts
+			(xy 290.83 196.85)
+			(xy 293.37 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23c817e0-b8f7-546f-a1d0-b8b77fe0dd9a")
+	)
+	(global_label "OUT2"
+		(shape passive)
+		(at 293.37 196.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "42dd7d9a-8015-51df-8639-9358834fe9e1")
+	)
+	(wire
+		(pts
+			(xy 290.83 201.93)
+			(xy 293.37 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c3aff12-d867-573c-a0fc-2fdc0d469cce")
+	)
+	(global_label "OUT3"
+		(shape passive)
+		(at 293.37 201.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "42ec72a7-e04d-53c9-83d0-70918880bfc6")
+	)
+	(wire
+		(pts
+			(xy 290.83 204.47)
+			(xy 293.37 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffa37926-3d7d-5222-80d3-721f373c7751")
+	)
+	(global_label "OUT4"
+		(shape passive)
+		(at 293.37 204.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ea6270f7-3e57-56f8-8941-d9fb81e5bc9c")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 307.34 199.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9e2cb159-6aed-5305-bd6c-a69ee8c5909f")
+		(property "Reference" "C8"
+			(at 307.975 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF 50V"
+			(at 307.975 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 308.3052 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 307.34 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 307.34 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 307.34 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "47e4a9de-c0a3-52cb-bc70-2e11069fff9a")
 		)
 		(pin "2"
-			(uuid "23c817e0-b8f7-546f-a1d0-b8b77fe0dd9a")
+			(uuid "5c9e6ed9-0d95-5530-baa3-2101f303fe18")
 		)
 		(instances
 			(project "wheel-controller"
@@ -14994,48 +15464,48 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 195.58)
-			(xy 302.26 193.04)
+			(xy 307.34 195.58)
+			(xy 307.34 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "42dd7d9a-8015-51df-8639-9358834fe9e1")
+		(uuid "afb51f24-14b1-51a2-94f5-262978e7bd2d")
 	)
 	(global_label "VM"
 		(shape passive)
-		(at 302.26 193.04 90)
+		(at 307.34 193.04 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "0c3aff12-d867-573c-a0fc-2fdc0d469cce")
+		(uuid "c5b42f9d-cfc9-548b-8987-111afc0e5b63")
 	)
 	(wire
 		(pts
-			(xy 302.26 203.2)
-			(xy 302.26 205.74)
+			(xy 307.34 203.2)
+			(xy 307.34 205.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "42ec72a7-e04d-53c9-83d0-70918880bfc6")
+		(uuid "cdb63e4e-c5b6-566f-a16b-f7efba38890c")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 302.26 205.74 0)
+		(at 307.34 205.74 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "40ade512-0800-5dac-b3fc-74eff6a0f1e2")
-		(property "Reference" "#PWR038"
-			(at 302.26 212.09 0)
+		(uuid "092d6113-c650-5829-a377-d17e51b9de3a")
+		(property "Reference" "#PWR040"
+			(at 307.34 212.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15044,7 +15514,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 302.26 209.55 0)
+			(at 307.34 209.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15052,7 +15522,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 302.26 205.74 0)
+			(at 307.34 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15061,7 +15531,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 302.26 205.74 0)
+			(at 307.34 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15070,7 +15540,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 302.26 205.74 0)
+			(at 307.34 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15079,12 +15549,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ffa37926-3d7d-5222-80d3-721f373c7751")
+			(uuid "c3a06bfd-ac43-56e3-a7ec-65dd0104432a")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR038")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -15092,7 +15562,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 320.04 199.39 0)
+		(at 325.12 199.39 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15100,7 +15570,7 @@
 		(dnp no)
 		(uuid "b9e53168-294d-5b36-96a0-810b3bf5ab6c")
 		(property "Reference" "C9"
-			(at 320.675 196.85 0)
+			(at 325.755 196.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15109,7 +15579,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 320.675 201.93 0)
+			(at 325.755 201.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15118,7 +15588,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 321.0052 203.2 0)
+			(at 326.0852 203.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15127,7 +15597,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 320.04 199.39 0)
+			(at 325.12 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15136,7 +15606,16 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 320.04 199.39 0)
+			(at 325.12 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 325.12 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15145,10 +15624,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea6270f7-3e57-56f8-8941-d9fb81e5bc9c")
+			(uuid "c0a1c843-8ee8-5503-b215-6f31afc3de0a")
 		)
 		(pin "2"
-			(uuid "47e4a9de-c0a3-52cb-bc70-2e11069fff9a")
+			(uuid "c29e8e27-6d53-5456-8177-0b463fb3d053")
 		)
 		(instances
 			(project "wheel-controller"
@@ -15161,48 +15640,48 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 195.58)
-			(xy 320.04 193.04)
+			(xy 325.12 195.58)
+			(xy 325.12 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5c9e6ed9-0d95-5530-baa3-2101f303fe18")
+		(uuid "61bd60c6-309a-5546-879f-6bfd0c7ab024")
 	)
 	(global_label "+5V_BUCK"
 		(shape passive)
-		(at 320.04 193.04 90)
+		(at 325.12 193.04 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "afb51f24-14b1-51a2-94f5-262978e7bd2d")
+		(uuid "92fa93a1-570e-5c86-b241-11af37157f13")
 	)
 	(wire
 		(pts
-			(xy 320.04 203.2)
-			(xy 320.04 205.74)
+			(xy 325.12 203.2)
+			(xy 325.12 205.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c5b42f9d-cfc9-548b-8987-111afc0e5b63")
+		(uuid "02735cff-60f8-56d6-ba6c-74e8392b23c3")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 320.04 205.74 0)
+		(at 325.12 205.74 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8243653d-ebd2-5eb2-93e7-328aa3d49a11")
-		(property "Reference" "#PWR039"
-			(at 320.04 212.09 0)
+		(uuid "f6c03885-0236-5330-a6ab-583faf8c23e7")
+		(property "Reference" "#PWR041"
+			(at 325.12 212.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15211,7 +15690,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 320.04 209.55 0)
+			(at 325.12 209.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15219,7 +15698,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 320.04 205.74 0)
+			(at 325.12 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15228,7 +15707,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 320.04 205.74 0)
+			(at 325.12 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15237,182 +15716,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 320.04 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "cdb63e4e-c5b6-566f-a16b-f7efba38890c")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR039")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 353.06 199.39 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "175cbcd1-0877-59c0-b251-1ae60d2b839c")
-		(property "Reference" "JP1"
-			(at 353.06 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ENA jumper ON"
-			(at 353.06 204.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 353.06 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 353.06 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 353.06 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "c3a06bfd-ac43-56e3-a7ec-65dd0104432a")
-		)
-		(pin "2"
-			(uuid "c0a1c843-8ee8-5503-b215-6f31afc3de0a")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "JP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 347.98 199.39)
-			(xy 345.44 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c29e8e27-6d53-5456-8177-0b463fb3d053")
-	)
-	(global_label "+5V_BUCK"
-		(shape passive)
-		(at 345.44 199.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "61bd60c6-309a-5546-879f-6bfd0c7ab024")
-	)
-	(wire
-		(pts
-			(xy 347.98 201.93)
-			(xy 345.44 201.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92fa93a1-570e-5c86-b241-11af37157f13")
-	)
-	(global_label "ENA"
-		(shape passive)
-		(at 345.44 201.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "02735cff-60f8-56d6-ba6c-74e8392b23c3")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 396.24 199.39 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f346ba89-64e6-5ebe-a8a6-a0f9df4c73bc")
-		(property "Reference" "JP2"
-			(at 396.24 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ENB jumper ON"
-			(at 396.24 204.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 396.24 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 396.24 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 396.24 199.39 0)
+			(at 325.12 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15423,230 +15727,41 @@
 		(pin "1"
 			(uuid "13766862-298e-55ce-a7c4-c9a3fe135474")
 		)
-		(pin "2"
-			(uuid "e6daa7d3-187d-5093-902b-c3c8bb83820f")
-		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "JP2")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 391.16 199.39)
-			(xy 388.62 199.39)
+	(text "Motor enable: off until 5 V is good AND the ESP32 asks for it"
+		(exclude_from_sim no)
+		(at 342.9 156.21 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
 		)
+		(uuid "e6daa7d3-187d-5093-902b-c3c8bb83820f")
+	)
+	(rectangle
+		(start 342.9 158.75)
+		(end 415.29 215.9)
 		(stroke
-			(width 0)
-			(type default)
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
 		)
 		(uuid "ddb9a1a0-cd66-59e6-b793-b2927dd650a0")
 	)
-	(global_label "+5V_BUCK"
-		(shape passive)
-		(at 388.62 199.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7981d60e-140a-55d6-a79d-c5cd0257c27b")
-	)
-	(wire
-		(pts
-			(xy 391.16 201.93)
-			(xy 388.62 201.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47aff986-ab30-5c0b-85d3-f066ea7e4e32")
-	)
-	(global_label "ENB"
-		(shape passive)
-		(at 388.62 201.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f03014fe-30a0-56dd-803e-fee295d6ea98")
-	)
 	(symbol
 		(lib_id "Device:R")
-		(at 417.83 199.39 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "210582a2-df76-5060-8982-2586171e4139")
-		(property "Reference" "R9"
-			(at 419.862 199.39 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 417.83 199.39 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 416.052 199.39 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 417.83 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 417.83 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1660e903-4627-5fbd-96f2-9ada0f074719")
-		)
-		(pin "2"
-			(uuid "ac68109e-56da-55f6-ad4f-9dd0ce5e449f")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 417.83 195.58)
-			(xy 417.83 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bb36dfbe-52d3-5d85-bbee-874ae861c918")
-	)
-	(global_label "ENA"
-		(shape passive)
-		(at 417.83 193.04 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "913d3201-9bab-5614-9ec7-57e5d87a6b40")
-	)
-	(wire
-		(pts
-			(xy 417.83 203.2)
-			(xy 417.83 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f8db649-e652-58a9-9eea-7eb469c46acf")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 417.83 205.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "092d6113-c650-5829-a377-d17e51b9de3a")
-		(property "Reference" "#PWR040"
-			(at 417.83 212.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 417.83 209.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 417.83 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 417.83 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 417.83 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3fbd78ae-a377-51e3-9a6b-e059689fb83c")
-		)
-		(instances
-			(project "wheel-controller"
-				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR040")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 429.26 199.39 0)
+		(at 347.98 191.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15654,15 +15769,15 @@
 		(dnp no)
 		(uuid "c6adb54b-2d04-5650-a35a-531b1cafaabb")
 		(property "Reference" "R10"
-			(at 431.292 199.39 90)
+			(at 350.012 191.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10k"
-			(at 429.26 199.39 90)
+		(property "Value" "1.5k"
+			(at 347.98 191.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15670,7 +15785,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 427.482 199.39 90)
+			(at 346.202 191.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15679,7 +15794,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 429.26 199.39 0)
+			(at 347.98 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15688,7 +15803,16 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 429.26 199.39 0)
+			(at 347.98 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-071K5L"
+			(at 347.98 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15697,10 +15821,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "942842d1-c63d-5c5d-aefc-79f9c5b99fd3")
+			(uuid "7981d60e-140a-55d6-a79d-c5cd0257c27b")
 		)
 		(pin "2"
-			(uuid "438b0bf7-dec8-5e0f-b867-3136197185cc")
+			(uuid "47aff986-ab30-5c0b-85d3-f066ea7e4e32")
 		)
 		(instances
 			(project "wheel-controller"
@@ -15713,48 +15837,75 @@
 	)
 	(wire
 		(pts
-			(xy 429.26 195.58)
-			(xy 429.26 193.04)
+			(xy 347.98 187.96)
+			(xy 347.98 185.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1fab22fe-3f00-5e11-bb7b-4340662738aa")
+		(uuid "f03014fe-30a0-56dd-803e-fee295d6ea98")
 	)
-	(global_label "ENB"
+	(global_label "EN_DRV"
 		(shape passive)
-		(at 429.26 193.04 90)
+		(at 347.98 185.42 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "fd24b414-b12b-5ade-9a90-abd970a0da0c")
+		(uuid "1660e903-4627-5fbd-96f2-9ada0f074719")
 	)
 	(wire
 		(pts
-			(xy 429.26 203.2)
-			(xy 429.26 205.74)
+			(xy 347.98 195.58)
+			(xy 347.98 198.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "734a455b-7b3d-5768-8b70-82630c0bd662")
+		(uuid "ac68109e-56da-55f6-ad4f-9dd0ce5e449f")
+	)
+	(global_label "MOT_EN"
+		(shape passive)
+		(at 347.98 198.12 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bb36dfbe-52d3-5d85-bbee-874ae861c918")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 429.26 205.74 0)
+		(lib_id "Device:R")
+		(at 360.68 191.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f6c03885-0236-5330-a6ab-583faf8c23e7")
-		(property "Reference" "#PWR041"
-			(at 429.26 212.09 0)
+		(uuid "210582a2-df76-5060-8982-2586171e4139")
+		(property "Reference" "R9"
+			(at 362.712 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22k"
+			(at 360.68 191.77 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 358.902 191.77 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15762,16 +15913,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
-			(at 429.26 209.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 429.26 205.74 0)
+		(property "Datasheet" "~"
+			(at 360.68 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15779,8 +15922,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 429.26 205.74 0)
+		(property "Description" "Resistor"
+			(at 360.68 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15788,8 +15931,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 429.26 205.74 0)
+		(property "MPN" "RC0603FR-0722KL"
+			(at 360.68 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15798,12 +15941,488 @@
 			)
 		)
 		(pin "1"
+			(uuid "913d3201-9bab-5614-9ec7-57e5d87a6b40")
+		)
+		(pin "2"
+			(uuid "2f8db649-e652-58a9-9eea-7eb469c46acf")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 360.68 187.96)
+			(xy 360.68 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3fbd78ae-a377-51e3-9a6b-e059689fb83c")
+	)
+	(global_label "MOT_EN"
+		(shape passive)
+		(at 360.68 185.42 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "942842d1-c63d-5c5d-aefc-79f9c5b99fd3")
+	)
+	(wire
+		(pts
+			(xy 360.68 195.58)
+			(xy 360.68 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "438b0bf7-dec8-5e0f-b867-3136197185cc")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 360.68 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "44dfc37d-1e01-59c3-ad07-4a278c3b3c30")
+		(property "Reference" "#PWR042"
+			(at 360.68 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 360.68 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 360.68 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1fab22fe-3f00-5e11-bb7b-4340662738aa")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR042")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Power_Supervisor:LM809")
+		(at 375.92 191.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d25be39d-d076-5fa8-9780-dc697d4b925c")
+		(property "Reference" "U7"
+			(at 378.46 179.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TLV803M 4.38V"
+			(at 381.0 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 383.54 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm809.pdf"
+			(at 383.54 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Microprocessor Reset (active-low) Circuit, SOT-23"
+			(at 375.92 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TLV803MDBZR"
+			(at 375.92 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "fd24b414-b12b-5ade-9a90-abd970a0da0c")
+		)
+		(pin "1"
+			(uuid "734a455b-7b3d-5768-8b70-82630c0bd662")
+		)
+		(pin "2"
 			(uuid "d30f21e5-b62a-5aca-85e4-a4a72a6be84b")
 		)
 		(instances
 			(project "wheel-controller"
 				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
-					(reference "#PWR041")
+					(reference "U7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 375.92 181.61)
+			(xy 375.92 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd83c45d-b080-5c93-a118-b96468fda73f")
+	)
+	(global_label "+5V_BUCK"
+		(shape passive)
+		(at 375.92 179.07 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6e3a7ef4-37d5-582e-a0b8-eb8ea156e019")
+	)
+	(wire
+		(pts
+			(xy 375.92 201.93)
+			(xy 375.92 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2164080-d1b7-5423-926e-a7f795484d09")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 375.92 204.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a02cde7c-4020-5462-b271-f6f7bf84e741")
+		(property "Reference" "#PWR043"
+			(at 375.92 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 375.92 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 375.92 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 375.92 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 375.92 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "89b66cec-89f7-5072-bf31-d1aa532b7caf")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR043")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 383.54 191.77)
+			(xy 386.08 191.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a138302-5627-577e-8f64-6c88764e0714")
+	)
+	(global_label "MOT_EN"
+		(shape passive)
+		(at 386.08 191.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f3c1758e-c39e-5068-a395-97b7f017bd52")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 402.59 191.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5130995c-8b44-5472-920b-752ae429a891")
+		(property "Reference" "C15"
+			(at 403.225 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 403.225 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 403.5552 195.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 402.59 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 402.59 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10B104KB8NNNC"
+			(at 402.59 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4c624a21-4d02-5a4d-aceb-ff659a2c7106")
+		)
+		(pin "2"
+			(uuid "d4987ffa-fb3a-587f-8e4f-ecddd00aaa05")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 402.59 187.96)
+			(xy 402.59 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2af7961-9ab6-5274-8571-84b1f0ae1241")
+	)
+	(global_label "+5V_BUCK"
+		(shape passive)
+		(at 402.59 185.42 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "29269a44-3fc6-5194-b746-27d74ac40b4d")
+	)
+	(wire
+		(pts
+			(xy 402.59 195.58)
+			(xy 402.59 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0825cf55-7a10-5baf-96a4-0302a4f430eb")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 402.59 198.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c48fabd2-1a83-59a7-826a-d44bff617532")
+		(property "Reference" "#PWR044"
+			(at 402.59 204.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 402.59 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 402.59 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 402.59 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 402.59 198.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "128cad99-f725-59ce-a88e-63e5474939f4")
+		)
+		(instances
+			(project "wheel-controller"
+				(path "/e87ba214-1320-58d0-aa13-efb6700d3e9d"
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -15818,7 +16437,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bd83c45d-b080-5c93-a118-b96468fda73f")
+		(uuid "4402ea15-14b8-584d-94cb-5a7b02490422")
 	)
 	(rectangle
 		(start 15.24 262.89)
@@ -15830,7 +16449,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "6e3a7ef4-37d5-582e-a0b8-eb8ea156e019")
+		(uuid "d38def83-9ba9-5691-9fb3-89e7210b2102")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -15849,7 +16468,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 34.29 273.05 0)
 			(effects
 				(font
@@ -15884,11 +16503,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "B340A-13-F"
+			(at 34.29 270.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "b2164080-d1b7-5423-926e-a7f795484d09")
+			(uuid "653e4836-8281-5154-bd59-fcf6455784d4")
 		)
 		(pin "2"
-			(uuid "89b66cec-89f7-5072-bf31-d1aa532b7caf")
+			(uuid "ebfbacde-67a1-5e36-8cb8-35053947ac8c")
 		)
 		(instances
 			(project "wheel-controller"
@@ -15908,7 +16536,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9a138302-5627-577e-8f64-6c88764e0714")
+		(uuid "9058a43f-be46-562d-bfe2-3be1f520ad9c")
 	)
 	(global_label "OUT1"
 		(shape passive)
@@ -15919,7 +16547,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f3c1758e-c39e-5068-a395-97b7f017bd52")
+		(uuid "85d4b3eb-66a8-5b12-a367-946320dfd86f")
 	)
 	(wire
 		(pts
@@ -15930,7 +16558,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4c624a21-4d02-5a4d-aceb-ff659a2c7106")
+		(uuid "d6848e3b-a28f-524d-9863-ad67eca5c014")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -15941,7 +16569,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d4987ffa-fb3a-587f-8e4f-ecddd00aaa05")
+		(uuid "5f7ebe2c-bafe-5189-9307-cb1b80e0cf0a")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -15960,7 +16588,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 67.31 273.05 0)
 			(effects
 				(font
@@ -15995,11 +16623,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "B340A-13-F"
+			(at 67.31 270.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "e2af7961-9ab6-5274-8571-84b1f0ae1241")
+			(uuid "df1e43d7-9127-5586-96b1-225457908a66")
 		)
 		(pin "2"
-			(uuid "29269a44-3fc6-5194-b746-27d74ac40b4d")
+			(uuid "acf6de53-e6a7-5ac4-b7fa-85b20c956549")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16019,7 +16656,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0825cf55-7a10-5baf-96a4-0302a4f430eb")
+		(uuid "d6d6e5e6-cdda-5772-9a12-9d00d477654d")
 	)
 	(global_label "OUT2"
 		(shape passive)
@@ -16030,7 +16667,7 @@
 			)
 			(justify right)
 		)
-		(uuid "128cad99-f725-59ce-a88e-63e5474939f4")
+		(uuid "f2a4b8db-2aec-5752-9354-8510f04d6318")
 	)
 	(wire
 		(pts
@@ -16041,7 +16678,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4402ea15-14b8-584d-94cb-5a7b02490422")
+		(uuid "b2e1e4bd-91e1-5314-9595-ce48bf04b61a")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -16052,7 +16689,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d38def83-9ba9-5691-9fb3-89e7210b2102")
+		(uuid "ed25298d-a6cd-5418-b574-4fbd380cbea7")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -16071,7 +16708,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 99.06 273.05 0)
 			(effects
 				(font
@@ -16106,11 +16743,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "B340A-13-F"
+			(at 99.06 270.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "653e4836-8281-5154-bd59-fcf6455784d4")
+			(uuid "9502ea28-2afe-57e2-94e3-5c8c3d805b00")
 		)
 		(pin "2"
-			(uuid "ebfbacde-67a1-5e36-8cb8-35053947ac8c")
+			(uuid "54244287-0881-5a58-950e-53975c5438c9")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16130,7 +16776,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9058a43f-be46-562d-bfe2-3be1f520ad9c")
+		(uuid "1aeceb10-92a9-5e2c-aaac-b81da1eed959")
 	)
 	(global_label "OUT3"
 		(shape passive)
@@ -16141,7 +16787,7 @@
 			)
 			(justify right)
 		)
-		(uuid "85d4b3eb-66a8-5b12-a367-946320dfd86f")
+		(uuid "df2b2f52-5792-5787-9900-941f393a515e")
 	)
 	(wire
 		(pts
@@ -16152,7 +16798,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d6848e3b-a28f-524d-9863-ad67eca5c014")
+		(uuid "9fbdbee0-d167-5b21-8574-717f5dab3050")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -16163,7 +16809,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5f7ebe2c-bafe-5189-9307-cb1b80e0cf0a")
+		(uuid "72710f5a-9732-5edf-8afb-d224aa1028b0")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -16182,7 +16828,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 132.08 273.05 0)
 			(effects
 				(font
@@ -16217,11 +16863,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "B340A-13-F"
+			(at 132.08 270.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "df1e43d7-9127-5586-96b1-225457908a66")
+			(uuid "f1a1bc5e-db13-5898-92c0-d281d6550bcc")
 		)
 		(pin "2"
-			(uuid "acf6de53-e6a7-5ac4-b7fa-85b20c956549")
+			(uuid "2aa2521c-794b-59be-9590-1acc233ebd8c")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16241,7 +16896,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d6d6e5e6-cdda-5772-9a12-9d00d477654d")
+		(uuid "e7814c0d-c3f2-5263-82d4-2c4a4392da2d")
 	)
 	(global_label "OUT4"
 		(shape passive)
@@ -16252,7 +16907,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f2a4b8db-2aec-5752-9354-8510f04d6318")
+		(uuid "cc52c934-cb08-5a7d-8534-44f869e1f637")
 	)
 	(wire
 		(pts
@@ -16263,7 +16918,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b2e1e4bd-91e1-5314-9595-ce48bf04b61a")
+		(uuid "bf950056-2e6e-5866-ba45-16acf7019ec3")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -16274,7 +16929,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ed25298d-a6cd-5418-b574-4fbd380cbea7")
+		(uuid "aa5abb4e-15ff-5904-8c81-a05f2018a442")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -16293,7 +16948,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 162.56 273.05 0)
 			(effects
 				(font
@@ -16328,11 +16983,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "B340A-13-F"
+			(at 162.56 270.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "9502ea28-2afe-57e2-94e3-5c8c3d805b00")
+			(uuid "192fb3e7-59d8-500a-889a-60615e45f394")
 		)
 		(pin "2"
-			(uuid "54244287-0881-5a58-950e-53975c5438c9")
+			(uuid "196b1587-3fa4-5e06-8344-952ee9e71d39")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16352,7 +17016,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1aeceb10-92a9-5e2c-aaac-b81da1eed959")
+		(uuid "9a89b372-5e95-58eb-b711-b73dd7dfa9b7")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -16363,7 +17027,7 @@
 			)
 			(justify right)
 		)
-		(uuid "df2b2f52-5792-5787-9900-941f393a515e")
+		(uuid "f09b6a3b-1030-55bc-8b8e-728d85bfb814")
 	)
 	(wire
 		(pts
@@ -16374,7 +17038,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9fbdbee0-d167-5b21-8574-717f5dab3050")
+		(uuid "73dcaaa7-85a9-5047-8ac9-5054d01e611e")
 	)
 	(global_label "OUT1"
 		(shape passive)
@@ -16385,7 +17049,7 @@
 			)
 			(justify left)
 		)
-		(uuid "72710f5a-9732-5edf-8afb-d224aa1028b0")
+		(uuid "620b9654-6b9f-513b-b20a-e8e8ca6ddff6")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -16404,7 +17068,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 31.75 288.29 0)
 			(effects
 				(font
@@ -16439,11 +17103,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "B340A-13-F"
+			(at 31.75 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "f1a1bc5e-db13-5898-92c0-d281d6550bcc")
+			(uuid "0ba15939-b4ce-517a-86fb-c9de08da7fd1")
 		)
 		(pin "2"
-			(uuid "2aa2521c-794b-59be-9590-1acc233ebd8c")
+			(uuid "7e9b61b9-6ee4-5926-8166-379cf04fef19")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16463,7 +17136,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e7814c0d-c3f2-5263-82d4-2c4a4392da2d")
+		(uuid "b4728637-b2b7-54ae-b040-2319144aa49b")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -16474,7 +17147,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cc52c934-cb08-5a7d-8534-44f869e1f637")
+		(uuid "22a1fe87-2c0b-5e96-88d9-3d2febf19f25")
 	)
 	(wire
 		(pts
@@ -16485,7 +17158,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bf950056-2e6e-5866-ba45-16acf7019ec3")
+		(uuid "0d8f4c89-6c58-5587-9a42-1d39133199f4")
 	)
 	(global_label "OUT2"
 		(shape passive)
@@ -16496,7 +17169,7 @@
 			)
 			(justify left)
 		)
-		(uuid "aa5abb4e-15ff-5904-8c81-a05f2018a442")
+		(uuid "cac80e19-c74e-55a8-b07d-cc6e7a927383")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -16515,7 +17188,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 63.5 288.29 0)
 			(effects
 				(font
@@ -16550,11 +17223,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "B340A-13-F"
+			(at 63.5 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "192fb3e7-59d8-500a-889a-60615e45f394")
+			(uuid "c4c1f828-91f5-5cc4-87a8-cd437645147d")
 		)
 		(pin "2"
-			(uuid "196b1587-3fa4-5e06-8344-952ee9e71d39")
+			(uuid "ba0e384f-d779-56fb-8255-fe577de48a32")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16574,7 +17256,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9a89b372-5e95-58eb-b711-b73dd7dfa9b7")
+		(uuid "ff61c2ac-e658-5fb4-b8b8-4b1346dff4f3")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -16585,7 +17267,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f09b6a3b-1030-55bc-8b8e-728d85bfb814")
+		(uuid "6d75bccf-a21f-5b72-9e9b-a8528718d034")
 	)
 	(wire
 		(pts
@@ -16596,7 +17278,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "73dcaaa7-85a9-5047-8ac9-5054d01e611e")
+		(uuid "9188820c-349c-59f3-9478-cee78c53a52e")
 	)
 	(global_label "OUT3"
 		(shape passive)
@@ -16607,7 +17289,7 @@
 			)
 			(justify left)
 		)
-		(uuid "620b9654-6b9f-513b-b20a-e8e8ca6ddff6")
+		(uuid "67be2ce8-74db-50f1-9d45-f120b6e656a4")
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -16626,7 +17308,7 @@
 				)
 			)
 		)
-		(property "Value" "SS34"
+		(property "Value" "B340A"
 			(at 95.25 288.29 0)
 			(effects
 				(font
@@ -16661,11 +17343,20 @@
 				(hide yes)
 			)
 		)
+		(property "MPN" "B340A-13-F"
+			(at 95.25 285.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "0ba15939-b4ce-517a-86fb-c9de08da7fd1")
+			(uuid "afc30ee0-d034-5a11-8013-c9b8e839e1ea")
 		)
 		(pin "2"
-			(uuid "7e9b61b9-6ee4-5926-8166-379cf04fef19")
+			(uuid "9f2ca6e1-d7dd-517e-87f6-7305c55dc330")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16685,7 +17376,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b4728637-b2b7-54ae-b040-2319144aa49b")
+		(uuid "a7358f86-080f-5e39-9c3e-2a140046ce82")
 	)
 	(global_label "VM"
 		(shape passive)
@@ -16696,7 +17387,7 @@
 			)
 			(justify right)
 		)
-		(uuid "22a1fe87-2c0b-5e96-88d9-3d2febf19f25")
+		(uuid "89deea25-bd8b-5e37-adfc-3d373c55bb3c")
 	)
 	(wire
 		(pts
@@ -16707,7 +17398,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d8f4c89-6c58-5587-9a42-1d39133199f4")
+		(uuid "5fa59ab9-773e-5123-a4e1-11f84ef1366a")
 	)
 	(global_label "OUT4"
 		(shape passive)
@@ -16718,7 +17409,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cac80e19-c74e-55a8-b07d-cc6e7a927383")
+		(uuid "ab8be278-e23e-567c-ab8b-f1d1c1fa72c3")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -16782,10 +17473,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c4c1f828-91f5-5cc4-87a8-cd437645147d")
+			(uuid "c566bc41-793b-5569-9c5f-a51245c607ce")
 		)
 		(pin "2"
-			(uuid "ba0e384f-d779-56fb-8255-fe577de48a32")
+			(uuid "652b61a8-8837-5305-9f86-ec43f245a195")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16805,7 +17496,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ff61c2ac-e658-5fb4-b8b8-4b1346dff4f3")
+		(uuid "1350cca2-821d-5965-8ba9-7c15b85587d8")
 	)
 	(global_label "OUT1"
 		(shape passive)
@@ -16816,7 +17507,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6d75bccf-a21f-5b72-9e9b-a8528718d034")
+		(uuid "9f8097ff-0e9f-5c72-8e5d-b64d9f7a797c")
 	)
 	(wire
 		(pts
@@ -16827,7 +17518,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9188820c-349c-59f3-9478-cee78c53a52e")
+		(uuid "f7f9b65c-fa60-5cb1-9527-ae73a5dfd36e")
 	)
 	(global_label "OUT2"
 		(shape passive)
@@ -16838,7 +17529,7 @@
 			)
 			(justify right)
 		)
-		(uuid "67be2ce8-74db-50f1-9d45-f120b6e656a4")
+		(uuid "e7b6e286-4e21-5206-9eb2-f34a86375154")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -16902,10 +17593,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "afc30ee0-d034-5a11-8013-c9b8e839e1ea")
+			(uuid "e4636925-fb7a-5958-96ff-a364de8fedde")
 		)
 		(pin "2"
-			(uuid "9f2ca6e1-d7dd-517e-87f6-7305c55dc330")
+			(uuid "7a609874-59be-53b1-bccf-e9ce88c4945c")
 		)
 		(instances
 			(project "wheel-controller"
@@ -16925,7 +17616,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a7358f86-080f-5e39-9c3e-2a140046ce82")
+		(uuid "4ea7a768-f0b6-53a3-823b-2eb4b0a0904b")
 	)
 	(global_label "OUT3"
 		(shape passive)
@@ -16936,7 +17627,7 @@
 			)
 			(justify right)
 		)
-		(uuid "89deea25-bd8b-5e37-adfc-3d373c55bb3c")
+		(uuid "e0a31df8-0347-5dd7-8e17-45e40a6f4d86")
 	)
 	(wire
 		(pts
@@ -16947,7 +17638,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5fa59ab9-773e-5123-a4e1-11f84ef1366a")
+		(uuid "b58dc76e-7370-583f-95c8-d9ea083e4c6b")
 	)
 	(global_label "OUT4"
 		(shape passive)
@@ -16958,7 +17649,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ab8be278-e23e-567c-ab8b-f1d1c1fa72c3")
+		(uuid "4cd144b4-601b-51f1-a202-6182c2538a98")
 	)
 	(text "Mounting"
 		(exclude_from_sim no)
@@ -16969,7 +17660,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c566bc41-793b-5569-9c5f-a51245c607ce")
+		(uuid "b03a143d-66c3-5709-8aff-2892f66450ad")
 	)
 	(rectangle
 		(start 187.96 262.89)
@@ -16981,7 +17672,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "652b61a8-8837-5305-9f86-ec43f245a195")
+		(uuid "da7d81d8-193d-5a63-8eab-00ab177f6e9b")
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
