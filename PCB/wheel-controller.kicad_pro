@@ -270,8 +270,8 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 1.5,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 1.2,
+        "via_drill": 0.7,
         "wire_width": 6,
         "name": "Motor",
         "priority": 0
